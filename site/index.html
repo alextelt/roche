@@ -63,6 +63,10 @@ header { padding: 56px 0 28px; display: grid; gap: 12px; }
   background-size: 36px 18px, 36px 36px, 36px 36px; background-position: 0 0, 0 0, 18px 18px;
   background-color: color-mix(in srgb, var(--cloth) 55%, var(--card));
 }
+.vichy.telecommande-deco {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--cloth) 55%, transparent) 7px, transparent 8px);
+  background-size: 26px 26px;
+}
 .vichy b { font-family: var(--display); font-weight: 400; background: var(--stamp); color: #18211d; padding: 2px 12px; border: 2px solid #18211d; border-radius: 6px; letter-spacing: .1em; }
 .outil h2 { margin: 0; padding: 0 18px; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.05; }
 .outil p { margin: 0; padding: 0 18px; color: var(--muted); }
@@ -107,6 +111,12 @@ footer strong { color: var(--ink); }
       <h2>Pierre, feuille, ciseaux</h2>
       <p>Joue contre un ordinateur qui suit une règle secrète. Observe ses coups, trouve la règle, et tu ne perdras plus.</p>
       <span class="go">Jouer →</span>
+    </a>
+    <a class="outil" href="/medias/">
+      <div class="vichy telecommande-deco" aria-hidden="true"><b>1 · 2 · 3</b></div>
+      <h2>À qui appartient ta télé ?</h2>
+      <p>Les 26 chaînes de la TNT et leurs propriétaires : fortune, positions publiques, sanctions et pressions sur les rédactions. Tout est sourcé.</p>
+      <span class="go">Zapper →</span>
     </a>
     <div class="a-venir">
       <b>D'autres outils arrivent</b>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À qui appartient ta télé ?</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Les 26 chaînes de la TNT, et qui les possède : fortune, positions publiques, sanctions et atteintes à l'indépendance des rédactions. Tout est sourcé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan : une télécommande. 26 touches numérotées comme la TNT, chacune marquée du propriétaire ;
+   au clic, la fiche du propriétaire s'ouvre dessous. Même palette que roche.pw.
+   Les teintes des propriétaires sont arbitraires et volontairement éloignées des couleurs de partis. */
+:root {
+  --paper: #f2f5f3; --card: #ffffff; --ink: #18211d; --muted: #55625c;
+  --cloth: #2e6b57; --cloth-soft: #dbe9e2; --stamp: #f4b81c; --line: #c9d6cf;
+  --alerte: #9b3b2f;
+  --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #111815; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8;
+    --cloth: #6fbf9f; --cloth-soft: #22342c; --line: #2d3c35; --alerte: #e08a7c; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+a { color: var(--cloth); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 48px; }
+.retour { display: inline-block; margin-top: 22px; font-weight: 700; font-size: .92rem; }
+header { padding: 16px 0 18px; display: grid; gap: 10px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: .95; margin: 0; text-wrap: balance; }
+h1 span { color: var(--cloth); }
+.lede { margin: 0; max-width: 62ch; color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 30px 0 12px; line-height: 1.1; }
+
+/* Propriétaires : une teinte chacun */
+[data-p="bouygues"]    { --p: #c2703d; }
+[data-p="etat"]        { --p: #5b6b73; }
+[data-p="arte"]        { --p: #7e8f5a; }
+[data-p="parlement"]   { --p: #8a7f6a; }
+[data-p="bertelsmann"] { --p: #b0894a; }
+[data-p="bollore"]     { --p: #4b4e7a; }
+[data-p="saade"]       { --p: #2f7f86; }
+[data-p="kretinsky"]   { --p: #8a5a7a; }
+[data-p="ouestfrance"] { --p: #5f8c6a; }
+[data-p="amaury"]      { --p: #a3564a; }
+
+/* Barre de concentration */
+.concentration { display: flex; height: 46px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.concentration button { border: 0; border-right: 2px solid var(--card); background: var(--p); color: #fff; font: 700 .8rem var(--body); cursor: pointer; padding: 0 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.concentration button:last-child { border-right: 0; }
+.concentration button:hover { filter: brightness(1.1); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); }
+.legende li { display: flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 3px; background: var(--p); display: inline-block; }
+
+/* Télécommande */
+.telecommande { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.touche {
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left;
+  background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px;
+  cursor: pointer; font: inherit; transition: transform .12s ease, box-shadow .12s ease; border-left: 10px solid var(--p);
+}
+.touche:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); }
+.touche[aria-pressed="true"] { background: var(--cloth-soft); box-shadow: 0 4px 0 var(--stamp); }
+@media (prefers-reduced-motion: reduce) { .touche { transition: none; } .touche:hover { transform: none; } }
+.touche .n { grid-row: span 2; font-family: var(--display); font-size: 1.6rem; line-height: 1; min-width: 1.6em; text-align: center; }
+.touche .c { font-weight: 700; line-height: 1.15; }
+.touche .o { font-size: .8rem; color: var(--muted); line-height: 1.2; }
+
+/* Fiche */
+.fiche { margin-top: 26px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; scroll-margin-top: 12px; }
+.fiche[hidden] { display: none; }
+.bandeau { background: var(--p); color: #fff; padding: 16px clamp(16px, 3vw, 26px); display: grid; gap: 4px; }
+.bandeau small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; opacity: .9; }
+.bandeau strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.02; }
+.bandeau span { opacity: .95; }
+.corps { padding: clamp(16px, 3vw, 26px); display: grid; gap: 22px; }
+.chaine-info { background: var(--paper); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
+.chaine-info b { font-size: 1.05rem; }
+.chaine-info .note { color: var(--alerte); font-weight: 700; font-size: .92rem; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 680px) { .grille { grid-template-columns: 1fr; } }
+.bloc h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bloc p, .bloc ul { margin: 0; }
+.bloc ul { padding-left: 18px; display: grid; gap: 8px; }
+.src { font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.faits { display: grid; gap: 12px; }
+.fait { border-left: 4px solid var(--alerte); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 14px; display: grid; gap: 4px; }
+.fait .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .82rem; color: var(--muted); }
+.tag { font-weight: 700; padding: 1px 9px; border-radius: 99px; background: var(--cloth-soft); color: var(--ink); }
+.fait b { font-size: 1.02rem; }
+.fait p { margin: 0; }
+.vide { color: var(--muted); font-style: italic; margin: 0; }
+.reponse { border: 2px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
+.reponse h3 { margin: 0 0 4px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.reponse p { margin: 0; }
+.soeurs { display: flex; flex-wrap: wrap; gap: 6px; }
+.soeurs button { font: 700 .85rem var(--body); padding: 4px 10px; border-radius: 99px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.soeurs button[aria-current="true"] { background: var(--stamp); color: #18211d; }
+.fermer { justify-self: start; font: 700 .95rem var(--body); background: none; border: 0; padding: 0; color: var(--cloth); cursor: pointer; text-decoration: underline; }
+
+.methode { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: .95rem; }
+.methode ul { padding-left: 18px; display: grid; gap: 6px; }
+.erreur { color: var(--alerte); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="/">← roche.pw</a>
+  <header>
+    <h1>À qui appartient <span>ta télé&nbsp;?</span></h1>
+    <p class="lede">Les 26 chaînes de la TNT. Appuie sur une touche pour voir qui la possède : sa fortune, ce qu'il a dit ou fait publiquement en politique, et les atteintes à l'indépendance des rédactions qui ont été documentées. Chaque information renvoie à sa source.</p>
+  </header>
+
+  <h2>Qui possède combien de chaînes</h2>
+  <div class="concentration" id="barre" role="group" aria-label="Nombre de chaînes par propriétaire"></div>
+  <ul class="legende" id="legende"></ul>
+
+  <h2>La télécommande</h2>
+  <div class="telecommande" id="touches" role="group" aria-label="Les chaînes de la TNT"></div>
+
+  <section class="fiche" id="fiche" hidden aria-live="polite" tabindex="-1"></section>
+
+  <section class="methode">
+    <h2>Comment cette page est faite</h2>
+    <ul>
+      <li>Même grille pour tous les propriétaires, privés comme publics. Pour les chaînes publiques, ce sont les pressions venues du gouvernement ou des élus qui sont recensées.</li>
+      <li>Une accusation n'est pas une condamnation. Chaque fait indique d'où il vient (régulateur, journalistes, enquête de presse, témoignage) et, quand elle existe, la version de la chaîne ou du propriétaire.</li>
+      <li>Les positions politiques se limitent à ce que les propriétaires ont dit ou fait publiquement. Pas d'étiquette collée par nous.</li>
+      <li>La religion n'est pas un critère ici. Elle n'apparaît que lorsque le propriétaire relie lui-même publiquement sa foi à son projet médiatique.</li>
+      <li>Fortunes : classement Challenges 2026 des fortunes professionnelles (ou Forbes pour les milliardaires étrangers).</li>
+      <li>« Aucun fait trouvé » veut dire : rien dans les sources consultées, pas forcément rien du tout.</li>
+    </ul>
+    <p id="maj"></p>
+  </section>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lien = url => url ? ' <a class="src" href="' + esc(url) + '" target="_blank" rel="noopener">source ↗</a>' : "";
+let DATA, choisie = null;
+
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d;
+  document.getElementById("maj").textContent = "Informations à jour au " + d.maj + ".";
+  dessinerBarre();
+  dessinerTouches();
+  const m = location.hash.match(/^#ch-(\d+)$/);
+  if (m) ouvrir(+m[1], false);
+}).catch(() => {
+  document.getElementById("touches").innerHTML = '<p class="erreur">Impossible de charger les données. Recharge la page.</p>';
+});
+
+function parProprio() {
+  const g = {};
+  DATA.chaines.forEach(c => (g[c.proprio] ||= []).push(c));
+  return Object.entries(g).sort((a, b) => b[1].length - a[1].length);
+}
+
+function dessinerBarre() {
+  const groupes = parProprio();
+  document.getElementById("barre").innerHTML = groupes.map(([id, cs]) => {
+    const p = DATA.proprietaires[id];
+    return '<button type="button" data-p="' + id + '" data-num="' + cs[0].num + '" style="flex:' + cs.length +
+      '" title="' + esc(p.nom) + ' : ' + cs.length + ' chaîne' + (cs.length > 1 ? 's' : '') + '" aria-label="' + esc(p.nom) + ', ' + cs.length + ' chaînes">' + cs.length + '</button>';
+  }).join("");
+  document.getElementById("legende").innerHTML = groupes.map(([id, cs]) =>
+    '<li data-p="' + id + '"><i></i>' + esc(DATA.proprietaires[id].nom) + ' (' + cs.length + ')</li>').join("");
+  document.querySelectorAll("#barre button").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
+}
+
+function dessinerTouches() {
+  document.getElementById("touches").innerHTML = DATA.chaines.map(c =>
+    '<button type="button" class="touche" data-p="' + c.proprio + '" data-num="' + c.num + '" aria-pressed="false">' +
+      '<span class="n">' + c.num + '</span><span class="c">' + esc(c.nom) + '</span><span class="o">' + esc(DATA.proprietaires[c.proprio].nom) + '</span>' +
+    '</button>').join("");
+  document.querySelectorAll(".touche").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
+}
+
+function ouvrir(num, defiler = true) {
+  const c = DATA.chaines.find(x => x.num === num);
+  if (!c) return;
+  choisie = num;
+  const p = DATA.proprietaires[c.proprio];
+  const soeurs = DATA.chaines.filter(x => x.proprio === c.proprio);
+  document.querySelectorAll(".touche").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.num === num)));
+  history.replaceState(null, "", "#ch-" + num);
+
+  const fiche = document.getElementById("fiche");
+  fiche.dataset.p = c.proprio;
+  fiche.innerHTML =
+    '<div class="bandeau"><small>Chaîne ' + c.num + ' · ' + esc(c.nom) + ' appartient à</small><strong>' + esc(p.nom) + '</strong><span>' + esc(p.personne) + ' · ' + esc(p.type) + '</span></div>' +
+    '<div class="corps">' +
+      '<div class="chaine-info"><b>' + esc(c.nom) + '</b><span>' + esc(c.genre) + '</span>' + (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</div>' +
+      '<div class="grille">' +
+        '<div class="bloc"><h3>Comment ça appartient</h3><p>' + esc(p.structure) + lien(p.structure_source) + '</p></div>' +
+        '<div class="bloc"><h3>Fortune</h3><p>' + esc(p.fortune) + lien(p.fortune_source) + '</p></div>' +
+        '<div class="bloc"><h3>Ses autres médias</h3><p>' + esc(p.autres_medias) + '</p></div>' +
+        '<div class="bloc"><h3>Positions publiques</h3><ul>' + p.positions.map(x => '<li>' + esc(x.texte) + lien(x.source) + '</li>').join("") + '</ul></div>' +
+      '</div>' +
+      '<div class="bloc"><h3>Sanctions, pressions et alertes des journalistes</h3>' +
+        (p.faits.length
+          ? '<div class="faits">' + p.faits.map(f =>
+              '<article class="fait"><div class="meta"><span>' + esc(f.date) + '</span><span class="tag">' + esc(f.type) + '</span></div><b>' + esc(f.titre) + '</b><p>' + esc(f.texte) + lien(f.source) + '</p></article>').join("") + '</div>'
+          : '<p class="vide">Aucun fait documenté trouvé dans les sources consultées.</p>') +
+      '</div>' +
+      (p.reponse ? '<div class="reponse"><h3>Leur version</h3><p>' + esc(p.reponse) + lien(p.reponse_source) + '</p></div>' : '') +
+      (soeurs.length > 1 ? '<div class="bloc"><h3>Ses ' + soeurs.length + ' chaînes sur la TNT</h3><div class="soeurs">' +
+        soeurs.map(s => '<button type="button" data-num="' + s.num + '"' + (s.num === num ? ' aria-current="true"' : '') + '>' + s.num + ' · ' + esc(s.nom) + '</button>').join("") + '</div></div>' : '') +
+      '<button type="button" class="fermer">↑ Revenir à la télécommande</button>' +
+    '</div>';
+  fiche.hidden = false;
+  fiche.querySelectorAll(".soeurs button").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
+  fiche.querySelector(".fermer").addEventListener("click", () => {
+    const t = document.querySelector('.touche[data-num="' + num + '"]');
+    t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus({ preventScroll: true });
+  });
+  if (defiler) { fiche.scrollIntoView({ behavior: "smooth", block: "start" }); fiche.focus({ preventScroll: true }); }
+}
+</script>
+</body>
+</html>
