@@ -160,7 +160,7 @@ footer p { max-width: 80ch; margin: 0 0 6px; }
 </section>
 
 <footer>
-  <p>Prototype. Chiffres vérifiés le 10 novembre 2026 auprès des sources citées dans chaque fiche. Chaque fiche dit aussi ce qui est vrai dans la phrase du tonton : un argument honnête tient mieux à table qu'un argument parfait.</p>
+  <p>Prototype. Chiffres vérifiés le 10 novembre 2026 et mis à jour le 16 décembre 2026 auprès des sources citées dans chaque fiche. Chaque fiche dit aussi ce qui est vrai dans la phrase du tonton : un argument honnête tient mieux à table qu'un argument parfait.</p>
   <p>Votes des députés et des groupes : <a href="https://datan.fr/">Datan</a>. Votes des sénateurs : <a href="https://www.senat.fr/">senat.fr</a>, rubrique scrutins publics.</p>
 </footer>
 
@@ -168,19 +168,20 @@ footer p { max-width: 80ch; margin: 0 0 6px; }
 const FICHES = [
   {
     id: "envahis", phrase: "On est envahis.", sophisme: "Exagération",
-    court: "11 % des habitants sont nés à l'étranger, et un tiers d'entre eux sont devenus français. C'est plus qu'avant, mais on est loin d'une invasion.",
+    court: "Près de 12 % des habitants sont nés étrangers à l'étranger, et un tiers d'entre eux sont devenus français. C'est plus qu'avant, mais on est loin d'une invasion.",
     question: "Concrètement, tu le vois où ? Dans ta rue, à ton boulot ? Ça ressemble à quoi, une invasion, pour toi ?",
     chiffres: [
-      ["11,3 %", "d'immigrés en 2024, soit 7,7 millions de personnes nées étrangères à l'étranger.", "Insee Première n° 2076, octobre 2025"],
-      ["2,6 M", "de ces immigrés ont acquis la nationalité française.", "Insee Première n° 2076"],
-      ["8,8 %", "d'étrangers en France, moins que la moyenne de l'Union européenne (9,6 %).", "Insee Première n° 2076"],
+      ["11,6 %", "d'immigrés en 2025, soit 8 millions de personnes nées étrangères à l'étranger.", "Insee, estimations de population, juin 2026"],
+      ["2,6 M", "d'immigrés avaient acquis la nationalité française en 2024.", "Insee Première n° 2076"],
+      ["8,8 %", "d'étrangers en France en 2024, moins que la moyenne de l'Union européenne (9,6 %). 9,1 % en 2025.", "Insee Première n° 2076 ; Insee 2026"],
       ["7,4 %", "d'immigrés en 1975 déjà. En 1911, ils étaient 1,1 million : l'immigration en France est ancienne.", "Insee, France portrait social 2025"]
     ],
     vrai: "Le nombre d'immigrés augmente plus vite que la population : +2,5 % par an en moyenne entre 2014 et 2024, contre +0,3 % pour l'ensemble des habitants. Le reconnaître évite de passer pour quelqu'un qui nie l'évidence.",
     votes: null,
     sources: [
       ["Insee : 6,0 millions d'étrangers vivent en France en 2024", "https://www.insee.fr/fr/statistiques/8651304"],
-      ["Insee : Immigrés et descendants d'immigrés, France portrait social 2025", "https://www.insee.fr/fr/statistiques/8612512"]
+      ["Insee : Immigrés et descendants d'immigrés, France portrait social 2025", "https://www.insee.fr/fr/statistiques/8612512"],
+      ["Insee : population immigrée et étrangère, données annuelles de 1921 à 2025", "https://www.insee.fr/fr/statistiques/2381757"]
     ]
   },
   {
@@ -238,13 +239,14 @@ const FICHES = [
     court: "Il vient de le dire devant toute la famille, et personne ne l'en a empêché. Ce qui a changé, c'est qu'on lui répond.",
     question: "Qu'est-ce que tu voudrais dire et que tu ne peux pas ? On en parle, là, maintenant.",
     chiffres: [
-      ["8 850", "victimes de crimes et délits à caractère raciste enregistrées par la police et la gendarmerie en 2023.", "Ministère de l'Intérieur"],
-      ["6 400", "contraventions racistes en plus la même année. Les mots ont des conséquences pour ceux qui les reçoivent.", "Ministère de l'Intérieur"]
+      ["9 737", "crimes et délits à caractère raciste, xénophobe ou antireligieux enregistrés par la police et la gendarmerie en 2025, 5 % de plus qu'en 2024.", "Ministère de l'Intérieur (SSMSI), via la CNCDH"],
+      ["< 3 %", "des victimes d'atteintes racistes font une démarche auprès de la police ou de la gendarmerie. Les mots ont des conséquences pour ceux qui les reçoivent, même quand personne ne porte plainte.", "Ministère de l'Intérieur, bilan 2024"]
     ],
     vrai: "Certains propos sont bien punis : l'injure raciale ou la provocation à la haine. Ce n'est pas nouveau, c'est encadré depuis la loi sur la presse de 1881 et la loi Pleven de 1972. Le reste, on a le droit de le dire, et les autres ont le droit de répondre.",
     votes: null,
     sources: [
-      ["Ministère de l'Intérieur : les atteintes à caractère raciste, xénophobe ou antireligieux en 2023", "https://www.interieur.gouv.fr/actualites/communiques-de-presse/atteintes-a-caractere-raciste-xenophobe-ou-antireligieux-en-2023"]
+      ["CNCDH : rapport 2025 sur la lutte contre le racisme (communiqué)", "https://www.cncdh.fr/sites/default/files/2026-06/25.06.2026%20CP%20Rapport%20Racisme%202025.pdf"],
+      ["Ministère de l'Intérieur : les atteintes à caractère raciste, xénophobe ou antireligieux en 2024", "https://www.interieur.gouv.fr/actualites/communiques-de-presse/atteintes-a-caractere-raciste-xenophobe-ou-antireligieux-en-2024"]
     ]
   },
   {
@@ -256,10 +258,11 @@ const FICHES = [
       ["55 pays", "étudiés sur trente ans : pas de corrélation entre hausse de l'immigration et hausse de la criminalité. Pas de lien de cause non plus sur 215 régions européennes.", "Marie et Pinotti, Journal of Economic Perspectives, 2024"],
       ["≈ 0", "d'écart entre nationaux et étrangers une fois comparés à même sexe, âge, situation sociale et niveau d'études (données suisses).", "André Kuhn, criminologue, Universités de Lausanne, Neuchâtel et Genève"]
     ],
-    vrai: "La surreprésentation existe, il ne faut pas la nier. Elle s'explique surtout par une population plus jeune, plus masculine et plus précaire, et en partie par des contrôles plus ciblés. Les chercheurs notent aussi que les politiques qui poussent vers la clandestinité augmentent le risque de délinquance.",
+    vrai: "La surreprésentation existe, il ne faut pas la nier. Elle s'explique surtout par une population plus jeune, plus masculine et plus précaire, et en partie par des contrôles plus ciblés. Les chercheurs notent aussi que les politiques qui poussent vers la clandestinité augmentent le risque de délinquance. En 2025, les étrangers (9 % des habitants) représentent encore 36 à 37 % des mis en cause pour cambriolages et vols dans les véhicules, une part en baisse sur la plupart des indicateurs selon le ministère.",
     votes: null,
     sources: [
       ["vie-publique.fr : insécurité et délinquance, les premiers chiffres 2023", "https://www.vie-publique.fr/en-bref/292849-insecurite-et-delinquance-les-premiers-chiffres-2023"],
+      ["Ministère de l'Intérieur : insécurité et délinquance en 2025, une première photographie", "https://www.interieur.gouv.fr/actualites/communiques-de-presse/insecurite-et-delinquance-en-2025-premiere-photographie"],
       ["Erasmus School of Economics : l'étude de Marie et Pinotti (en anglais)", "https://www.eur.nl/en/ese/news/study-debunks-beliefs-about-immigration-and-crime"],
       ["Marie et Pinotti, Immigration and Crime: An International Perspective (article)", "https://doi.org/10.1257/jep.38.1.181"],
       ["André Kuhn : comment s'explique la surreprésentation des étrangers dans la criminalité ?", "https://infoprisons.ch/wp-content/uploads/2020/11/bulletin_7_criminalite-etrangers-vivre_ensemble2012-09-no139.pdf"]
@@ -267,16 +270,17 @@ const FICHES = [
   },
   {
     id: "ame", phrase: "L'AME, ça nous coûte une fortune.", sophisme: "Chiffre sans échelle",
-    court: "L'aide médicale d'État coûte environ 1,4 milliard d'euros par an, soit à peu près 0,5 % des dépenses de santé de la Sécu.",
+    court: "L'aide médicale d'État coûte environ 1,5 milliard d'euros par an, soit à peu près 0,5 % des dépenses de santé de la Sécu.",
     question: "Si quelqu'un a une maladie contagieuse dans le bus que tu prends, tu préfères qu'il se soigne tôt, ou qu'il attende d'arriver aux urgences ?",
     chiffres: [
-      ["1,39 Md€", "de dépenses réelles d'AME en 2024, soins urgents compris.", "Rapport de la commission des finances du Sénat"],
-      ["465 208", "bénéficiaires fin 2024 : des personnes sans papiers, en France depuis plus de trois mois, avec de faibles ressources.", "Sénat ; Europe 1 / AFP"],
-      ["≈ 0,5 %", "des dépenses de santé prévues par la Sécu en 2024.", "Europe 1 / AFP"]
+      ["1,47 Md€", "de dépenses réelles d'AME en 2025, 21 % de plus que les crédits votés.", "Rapport de la commission des finances du Sénat, budget 2027"],
+      ["454 111", "bénéficiaires fin 2025, 2,4 % de moins qu'un an plus tôt : des personnes sans papiers, en France depuis plus de trois mois, avec de faibles ressources.", "Sénat, budget 2027"],
+      ["≈ 0,5 %", "des dépenses de santé prévues par la Sécu (chiffre 2024).", "Europe 1 / AFP"]
     ],
     vrai: "Les dépenses ont augmenté d'environ 70 % en dix ans, à cause du nombre de bénéficiaires et du coût des soins, selon le Sénat. Débattre de son fonctionnement est légitime ; dire qu'elle ruine le pays ne l'est pas.",
     votes: "Le RN propose depuis des années de remplacer l'AME par une aide médicale d'urgence, limitée aux soins urgents, et a déposé des amendements en ce sens au budget 2025. Le rapport de la commission des finances du Sénat demande lui aussi une réforme. Ceux qui défendent l'AME telle qu'elle est avancent un argument de santé publique : soigner tôt évite les épidémies et les urgences qui coûtent plus cher.",
     sources: [
+      ["Sénat : l'essentiel du rapport sur la mission Santé, budget 2027", "https://www.senat.fr/rap/l26-156-328/l26-156-328-syn.pdf"],
       ["Sénat : des dépenses d'AME en constante augmentation (rapport budget 2026)", "https://www.senat.fr/rap/l25-139-327/l25-139-3273.html"],
       ["Europe 1 : le gouvernement veut geler les crédits de l'AME", "https://www.europe1.fr/node/242829"],
       ["Assemblée nationale : amendement du groupe RN pour remplacer l'AME", "https://www.assemblee-nationale.fr/dyn/17/amendements/0324C/CION-SOC/AS173.pdf"]
@@ -305,7 +309,8 @@ const FICHES = [
     chiffres: [
       ["349 / 186", "voix pour et contre à l'Assemblée nationale le 19 décembre 2023.", "Reporterre ; Europe 1"],
       ["35 / 86", "articles censurés en tout ou partie par le Conseil constitutionnel le 25 janvier 2024, dont la plupart avaient été ajoutés par la droite sénatoriale.", "Public Sénat"],
-      ["32", "de ces articles censurés pour une raison de procédure : ils n'avaient pas de lien avec le texte de départ (« cavaliers législatifs »).", "Le Club des juristes"]
+      ["32", "de ces articles censurés pour une raison de procédure : ils n'avaient pas de lien avec le texte de départ (« cavaliers législatifs »).", "Le Club des juristes"],
+      ["16 juin 2026", "nouvelle loi définitivement adoptée : la rétention des étrangers sous OQTF condamnés et jugés dangereux peut durer plus longtemps.", "LCP"]
     ],
     vrai: "Les mesures censurées pour cette raison de procédure n'ont pas été jugées sur le fond. Les partis qui les défendent peuvent donc les présenter à nouveau dans un autre texte, et certains l'ont annoncé.",
     votes: "La loi a été adoptée avec les voix de la majorité présidentielle de l'époque, de LR et du RN, tandis que la gauche votait contre. Un député RN a d'ailleurs fait remarquer que sans les voix de son groupe, le texte ne passait pas. Pour le détail député par député, voir Datan.",
@@ -314,7 +319,8 @@ const FICHES = [
       ["Public Sénat : le Conseil constitutionnel censure très largement le texte", "https://www.publicsenat.fr/actualites/politique/loi-immigration-le-conseil-constitutionnel-censure-32-articles-du-projet-de-loi"],
       ["Le Club des juristes : 32 articles censurés comme cavaliers législatifs", "https://www.leclubdesjuristes.com/en-bref/loi-immigration-le-conseil-constitutionnel-opte-pour-la-censure-dune-grande-partie-du-texte-4573/"],
       ["Europe 1 : le décompte des voix et la réaction du RN", "https://www.europe1.fr/node/5440"],
-      ["Datan : les votes des députés", "https://datan.fr/"]
+      ["Datan : les votes des députés", "https://datan.fr/"],
+      ["LCP : loi « Philippine », la rétention allongée (16 juin 2026)", "https://lcp.fr/index%2Ephp/actualites/loi-philippine-les-deputes-allongent-la-duree-de-retention-des-etrangers-en-situation"]
     ]
   }
 ];
