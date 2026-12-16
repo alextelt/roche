@@ -1,222 +1,571 @@
 {
-  "maj": "16 décembre 2026",
-  "proprietaires": {
-    "bouygues": {
-      "nom": "Famille Bouygues",
-      "personne": "Martin Bouygues (et son frère Olivier)",
-      "type": "Famille d'industriels",
-      "structure": "Le groupe Bouygues (BTP, télécoms, médias), contrôlé par la famille, détient environ 43,7 % du groupe TF1.",
-      "structure_source": "https://en.wikipedia.com/wiki/Bouygues",
-      "autres_medias": "Groupe TF1 (TF1, TMC, TFX, LCI, TF1 Séries Films, plateforme TF1+).",
-      "fortune": "6,15 milliards d'euros pour Martin et Olivier Bouygues et leur famille (19e fortune professionnelle de France, classement Challenges 2026).",
-      "fortune_source": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
-      "positions": [
-        { "texte": "Ami proche de Nicolas Sarkozy : il a été son témoin de mariage et est le parrain de l'un de ses fils. Relation décrite comme distendue après l'attribution de la 4e licence mobile à Free (2009).", "source": "https://www.universfreebox.com/article/32851/Mariage-Orange-Bouygues-Martin-Bouygues-nouvel-allie-de-Hollande-depuis-que-son-ami-Sarkozy-a-autorise-Free-Mobile/amp" },
-        { "texte": "Aucune déclaration de soutien à un parti ou à un candidat trouvée pour la campagne 2027.", "source": "" }
-      ],
-      "faits": [
-        { "date": "Décembre 2026", "titre": "Projet de rachat de M6 par TF1", "texte": "Bouygues, TF1 et RTL Group ont signé le 9 décembre 2026 un protocole de négociations exclusives : M6 est valorisé 1,9 milliard d'euros. La finalisation est visée pour le second semestre 2028, sous réserve de l'accord de l'Arcom et de l'Autorité de la concurrence.", "type": "concentration", "source": "https://stephanelarue.com/rachat-de-m6-par-tf1-rien-ne-change-avant-2028-w9-et-gulli-en-suspens/" },
-        { "date": "Septembre 2019", "titre": "Accusation sur la présidentielle 2007", "texte": "Georges Buisson, fils de l'ancien conseiller de Nicolas Sarkozy, a affirmé sur TMC que Martin Bouygues avait demandé en 2007 de « mettre TF1 au service de l'élection » de N. Sarkozy. C'est un témoignage, pas un fait établi par une enquête ou un tribunal.", "type": "accusation", "source": "https://www.ozap.com/actu/georges-buisson-accuse-martin-bouygues-sur-tmc-il-a-demande-de-mettre-tf1-au-service-de-l-election-de-n-sarkozy/583385" }
-      ],
-      "reponse": "Face à Xavier Niel qui jugeait les chaînes du groupe « pro-gouvernementales », le directeur de l'information de TF1 a parlé d'affirmations « infondées » : impossible selon lui de contrôler « 700 cerveaux ».",
-      "reponse_source": "https://www.ozap.com/actu/tf1-une-chaine-progouvernementale-selon-xavier-niel-thierry-thuiller-denonce-des-affirmations-infondees-meprisantes-voire-insultantes/643202"
+ "maj": "16 décembre 2026",
+ "proprietaires": {
+  "bouygues": {
+   "categorie": "milliardaire",
+   "court": "Martin Bouygues",
+   "fortune_num": 6.15,
+   "fortune_unite": "Md€",
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Famille Bouygues",
+   "personne": "Martin Bouygues (et son frère Olivier)",
+   "type": "Famille d'industriels",
+   "structure": "Le groupe Bouygues (BTP, télécoms, médias), contrôlé par la famille, détient environ 43,7 % du groupe TF1.",
+   "structure_source": "https://en.wikipedia.com/wiki/Bouygues",
+   "autres_medias": "Groupe TF1 (TF1, TMC, TFX, LCI, TF1 Séries Films, plateforme TF1+).",
+   "fortune": "6,15 milliards d'euros pour Martin et Olivier Bouygues et leur famille (19e fortune professionnelle de France, classement Challenges 2026).",
+   "fortune_source": "https://www.idealwine.net/les-plus-grosses-fortunes-du-vin/",
+   "positions": [
+    {
+     "texte": "Ami proche de Nicolas Sarkozy : il a été son témoin de mariage et est le parrain de l'un de ses fils. Relation décrite comme distendue après l'attribution de la 4e licence mobile à Free (2009).",
+     "source": "https://www.universfreebox.com/article/32851/Mariage-Orange-Bouygues-Martin-Bouygues-nouvel-allie-de-Hollande-depuis-que-son-ami-Sarkozy-a-autorise-Free-Mobile/amp"
     },
-    "etat": {
-      "nom": "L'État (service public)",
-      "personne": "Pas de propriétaire privé : l'État détient tout le capital",
-      "type": "Public",
-      "structure": "France Télévisions est une société anonyme dont l'État détient directement la totalité du capital. Elle édite France 2, France 3, France 4, France 5 et franceinfo.",
-      "structure_source": "https://www.culture.gouv.fr/Thematiques/audiovisuel/qu-est-ce-que-l-audiovisuel-public",
-      "autres_medias": "Radio France, l'INA, France Médias Monde (France 24, RFI), une part d'Arte France.",
-      "fortune": "Sans objet. Financement par le budget de l'État et la publicité.",
-      "fortune_source": "",
-      "positions": [
-        { "texte": "Pas de ligne politique propre : les obligations de pluralisme et d'impartialité s'appliquent. En revanche, le budget dépend du gouvernement en place : début 2026, le Premier ministre a demandé à France Télévisions des économies supplémentaires.", "source": "https://www.europe1.fr/node/906753" }
-      ],
-      "faits": [
-        { "date": "Juin 2025", "titre": "Pressions d'une ministre contre « Complément d'enquête »", "texte": "La Société des journalistes de France Télévisions a accusé la ministre de la Culture Rachida Dati d'avoir fait pression sur la direction pour empêcher la diffusion d'une enquête la concernant, et d'avoir pris à partie les journalistes pendant le tournage.", "type": "pression", "source": "https://www.ozap.com/actu/des-atteintes-graves-a-la-liberte-de-la-presse-la-sdj-de-france-televisions-denonce-les-menaces-de-rachida-dati-depuis-la-diffusion-de-complement-d-enquete/650469" },
-        { "date": "2025-2026", "titre": "Commission d'enquête sur la neutralité du service public", "texte": "L'Assemblée nationale a mené une commission d'enquête sur « la neutralité, le fonctionnement et le financement de l'audiovisuel public ». Une partie des députés reproche au service public un manque de neutralité ; les syndicats et sociétés de journalistes y voient une mise sous pression.", "type": "mise en cause", "source": "https://questions.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO874480N019.html" }
-      ],
-      "reponse": "Devant cette commission, les sociétés de journalistes de France Télévisions ont dit veiller à ce qu'il n'y ait « ni collusion, ni pression politique » dans la fabrication des journaux.",
-      "reponse_source": "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/ceaudio/l17ceaudio2526025_compte-rendu.pdf"
-    },
-    "arte": {
-      "nom": "Service public franco-allemand",
-      "personne": "Pas de propriétaire privé",
-      "type": "Public",
-      "structure": "Arte repose sur Arte France (France Télévisions 45 %, État 25 %, Radio France 15 %, INA 15 %) et Arte Deutschland (ARD et ZDF, les télévisions publiques allemandes).",
-      "structure_source": "https://www.unifrance.org/annuaires/societe/363056/arte-france",
-      "autres_medias": "Arte Radio, Arte France Cinéma.",
-      "fortune": "Sans objet. Financement public.",
-      "fortune_source": "",
-      "positions": [
-        { "texte": "Chaîne culturelle créée par un traité entre la France et les Länder allemands (1990).", "source": "https://www.culture.gouv.fr/Thematiques/audiovisuel/qu-est-ce-que-l-audiovisuel-public" }
-      ],
-      "faits": [],
-      "reponse": "",
-      "reponse_source": ""
-    },
-    "parlement": {
-      "nom": "Assemblée nationale et Sénat",
-      "personne": "Pas de propriétaire privé",
-      "type": "Public (Parlement)",
-      "structure": "Deux sociétés distinctes partagent le canal à parts égales : LCP-Assemblée nationale et Public Sénat. Elles sont financées par chaque assemblée et, séparation des pouvoirs oblige, ne dépendent pas de l'Arcom.",
-      "structure_source": "https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629077/file/Fiche%2035%20-%20LCP-AN.pdf",
-      "autres_medias": "Aucun.",
-      "fortune": "Sans objet.",
-      "fortune_source": "",
-      "positions": [
-        { "texte": "Tous les groupes politiques des deux assemblées sont représentés dans leurs conseils d'administration.", "source": "https://www.senat.fr/rap/a17-114-11/a17-114-117.html" }
-      ],
-      "faits": [],
-      "reponse": "",
-      "reponse_source": ""
-    },
-    "bertelsmann": {
-      "nom": "Bertelsmann (Allemagne)",
-      "personne": "Fondations Bertelsmann et famille Mohn",
-      "type": "Groupe de médias étranger",
-      "structure": "M6 est contrôlé à 48,26 % par RTL Group, filiale de l'allemand Bertelsmann. Bertelsmann appartient surtout à des fondations, la famille Mohn en détenant 19,1 %. CMA CGM (famille Saadé) possède aussi 10,25 % de M6.",
-      "structure_source": "https://www.bertelsmann.com/en/company/aktionaere/",
-      "autres_medias": "Groupe M6 (M6, W9, 6ter, Gulli, Paris Première, radios RTL, RTL2, Fun Radio), Penguin Random House.",
-      "fortune": "Non renseignée : le capital est surtout détenu par des fondations.",
-      "fortune_source": "",
-      "positions": [
-        { "texte": "Le patron de Bertelsmann a déclaré au Sénat qu'une ingérence dans les lignes éditoriales « ne serait pas compatible avec nos principes ».", "source": "https://www.publicsenat.fr/actualites/politique/fusion-tf1-m6-une-ingerence-sur-les-lignes-editoriales-ne-serait-pas" }
-      ],
-      "faits": [
-        { "date": "Décembre 2026", "titre": "M6 bientôt vendu à TF1", "texte": "RTL Group négocie en exclusivité la vente de M6 au groupe TF1 (Bouygues). Si l'opération aboutit (visée en 2028), W9, Gulli, 6ter et Paris Première pourraient devoir quitter le groupe, la loi limitant le nombre de chaînes par groupe.", "type": "concentration", "source": "https://selectra.info/telecom/actualites/marche/tf1-rachat-m6-2026-streaming-chaines-tnt" },
-        { "date": "Janvier 2025", "titre": "Les journalistes contre l'arrivée de Cyril Hanouna", "texte": "Une « vaste majorité » des journalistes de M6 et RTL s'est prononcée contre l'arrivée de l'animateur dans le groupe, craignant des « conséquences néfastes » sur leur travail. La direction l'a recruté quand même.", "type": "alerte des journalistes", "source": "https://www.ozap.com/actu/transfert-de-cyril-hanouna-dans-le-groupe-m6-apres-karine-le-marchand-les-journalistes-de-m6-et-rtl-selevent-contre-larrivee-potentielle-de-lanimateur-de-tpmp/648504" },
-        { "date": "2022", "titre": "« J'ai été ingérent »", "texte": "Devant la commission d'enquête du Sénat sur la concentration des médias, Nicolas de Tavernost, alors patron de M6, a reconnu être intervenu sur un numéro de « Zone interdite », revendiquant un « droit d'ingérence professionnel ».", "type": "intervention assumée", "source": "https://www.ozap.com/actu/-zone-interdite-sur-l-islam-radical-ophelie-meunier-menacee-et-placee-sous-protection-avant-diffusion/613104" }
-      ],
-      "reponse": "La direction du groupe M6 a assuré aux sociétés de journalistes que la collaboration avec Cyril Hanouna « se passe très bien » et qu'il faudra « juger sur pièce ».",
-      "reponse_source": "https://www.cbnews.fr/node/92195"
-    },
-    "bollore": {
-      "nom": "Famille Bolloré",
-      "personne": "Vincent Bolloré (groupe dirigé par son fils Cyrille Bolloré)",
-      "type": "Famille d'industriels",
-      "structure": "Le groupe Bolloré détient 30,4 % du capital de Canal+, propriétaire de CNews et CStar.",
-      "structure_source": "https://www.ozap.com/actu/il-ny-a-pas-de-projet-politique-apres-la-tribune-anti-bollore-cyrille-bollore-denonce-un-climat-denervement-et-appelle-a-lapaisement/655283",
-      "autres_medias": "Groupe Canal+ (CNews, CStar), Europe 1, le JDD, magazines Prisma, édition (Louis Hachette Group : Grasset, Fayard…), participation dans le magazine Frontières (2026).",
-      "fortune": "10,8 milliards d'euros pour Vincent Bolloré et sa famille (13e fortune professionnelle de France, classement Challenges 2026).",
-      "fortune_source": "https://www.idealwine.net/105374-2/",
-      "positions": [
-        { "texte": "Se revendique « démocrate-chrétien ». Ses détracteurs l'accusent de promouvoir des idées d'extrême droite dans ses médias et maisons d'édition.", "source": "https://www.cbnews.fr/node/102343" },
-        { "texte": "Catholique pratiquant : il a lui-même parlé de sa foi devant la commission d'enquête de l'Assemblée (24 mars 2026) et a mis en avant en septembre 2026 un manifeste chrétien de l'« Institut de l'Espérance ». C'est pour cette raison, et seulement celle-là, que sa religion figure ici.", "source": "https://lanouvelletribune.info/2026/09/candidats-de-droite-bollore-repond-a-la-polemique-et-evoque-son-manifeste-chretien/" },
-        { "texte": "Son fils Cyrille affirme qu'il n'y a « pas de projet politique » et rejette l'idée d'un projet « néo-fasciste ».", "source": "https://www.ozap.com/actu/il-ny-a-pas-de-projet-politique-apres-la-tribune-anti-bollore-cyrille-bollore-denonce-un-climat-denervement-et-appelle-a-lapaisement/655283" }
-      ],
-      "faits": [
-        { "date": "14 décembre 2026", "titre": "Deux amendes record pour CNews", "texte": "L'Arcom a infligé 650 000 € d'amendes à CNews : 250 000 € pour des propos visant la population de Gaza et les musulmans (2025), 400 000 € pour un manque d'honnêteté dans sept émissions sur la guerre en Ukraine. La chaîne doit aussi lire un communiqué à l'antenne.", "type": "sanction du régulateur", "source": "https://www.ozap.com/actu/la-plus-importante-amende-jamais-infligee-a-la-chaine-larcom-condamne-cnews-a-deux-amendes-records-pour-650000-euros-au-total/658452" },
-        { "date": "Septembre 2026", "titre": "Enquête « La Droite de Dieu »", "texte": "Un livre-enquête de journalistes du Nouvel Obs (environ 150 entretiens) décrit deux réunions hebdomadaires que Vincent Bolloré piloterait avec les directeurs de ses médias, dont CNews et le JDD.", "type": "enquête de presse", "source": "https://lanouvelletribune.info/2026/09/candidats-de-droite-bollore-repond-a-la-polemique-et-evoque-son-manifeste-chretien/" },
-        { "date": "Juillet 2026", "titre": "200 000 € pour incitation à la haine", "texte": "L'Arcom a sanctionné CNews pour deux séquences de « 100 % Politique » jugées de nature à inciter à la haine fondée sur l'origine et la religion.", "type": "sanction du régulateur", "source": "https://www.ozap.com/actu/cnews-a-nouveau-sanctionnee-par-larcom-200000-euros-pour-incitation-a-la-haine-fondee-sur-lorigine-et-la-religion/656251" },
-        { "date": "Juin 2026", "titre": "Mise en demeure pour manque de pluralisme", "texte": "Saisie par Reporters sans frontières, l'Arcom a mis CNews en demeure pour manquement au pluralisme des courants de pensée, en relevant un déséquilibre « manifeste et durable ». Le même mois, la Cour européenne des droits de l'homme a jugé qu'une précédente mise en demeure ne violait pas la liberté d'expression.", "type": "sanction du régulateur", "source": "https://www.vie-publique.fr/en-bref/303714-larcom-adresse-une-mise-en-demeure-la-chaine-cnews" },
-        { "date": "Mai 2026", "titre": "Menace contre des signataires d'une tribune", "texte": "Après une tribune de 600 professionnels du cinéma contre l'influence de Vincent Bolloré, le patron de Canal+, Maxime Saada, a menacé de ne plus financer les signataires.", "type": "pression", "source": "https://www.boursedirect.fr/fr/actualites/categorie/economie/l-empire-mediatique-et-culturel-de-vincent-bollore-afp-74c4c2efe53579817ebcd786cd96415eb0a8a14c" },
-        { "date": "2016", "titre": "Grève d'iTélé", "texte": "Après une longue grève de sa rédaction, la chaîne iTélé a été remplacée par CNews.", "type": "alerte des journalistes", "source": "https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/cetnt/l16cetnt2324010_compte-rendu.pdf" }
-      ],
-      "reponse": "CNews conteste les amendes devant le Conseil d'État, « dénonce » la sanction et réaffirme « son indépendance éditoriale ». Vincent Bolloré nie intervenir dans les choix éditoriaux de ses médias.",
-      "reponse_source": "https://www.sudradio.fr/societe/deux-amendes-record-pour-cnews-dont-le-dossier-salourdit"
-    },
-    "saade": {
-      "nom": "Famille Saadé",
-      "personne": "Rodolphe Saadé (PDG de l'armateur CMA CGM)",
-      "type": "Famille d'industriels",
-      "structure": "CMA Media, filiale de CMA CGM, a racheté BFMTV, RMC Story et RMC Découverte (2024), puis Chérie 25, devenue RMC Life (2025). CMA CGM est détenu à environ 73 % par la holding de la famille Saadé.",
-      "structure_source": "https://lessentieldeleco.fr/9192-combien-gagne-rodolphe-saade/",
-      "autres_medias": "BFMTV, BFM Business, RMC, RMC Story, RMC Découverte, RMC Life, La Provence, La Tribune, Corse-Matin, 10 % de M6, participations dans Brut.",
-      "fortune": "31,5 milliards d'euros (5e fortune professionnelle de France, classement Challenges 2026).",
-      "fortune_source": "https://fashionunited.fr/actualite/people/bernard-arnault-redevient-la-1ere-fortune-professionnelle-de-france-selon-challenges/2026070842308",
-      "positions": [
-        { "texte": "Réputé proche d'Emmanuel Macron, avec des tensions à l'automne 2026 autour d'une surtaxe visant les armateurs. Aucune prise de position partisane publique trouvée.", "source": "https://www.lalibre.be/economie/entreprises-startup/2026/10/01/fin-de-la-bromance-entre-macron-et-saade-a-cause-dune-nouvelle-taxe-LXMK4MTL45F3ZHTWPTNY6VP7HE/" }
-      ],
-      "faits": [
-        { "date": "5 décembre 2026", "titre": "Discours de Mélenchon coupé au Havre", "texte": "BFMTV a interrompu la retransmission du meeting de Jean-Luc Mélenchon peu après que celui-ci a mis en cause Rodolphe Saadé et l'indépendance de la rédaction.", "type": "coupure d'antenne", "source": "https://www.ozap.com/actu/ces-accusations-sont-dune-extreme-gravite-bfmtv-interrompt-le-discours-de-jean-luc-melenchon-en-plein-meeting-et-denonce-des-attaques-contre-la-liberte-de-la-presse/658314" },
-        { "date": "Janvier 2025", "titre": "Vidéo supprimée après des appels de LVMH", "texte": "Les sociétés des journalistes de BFMTV, BFM Business, RMC et La Tribune ont dénoncé des ingérences de l'actionnaire, notamment la suppression d'une enquête vidéo de BFM Business à la demande de la direction, après des appels de LVMH.", "type": "alerte des journalistes", "source": "https://www.ozap.com/actu/bfm/648492" },
-        { "date": "Octobre 2024", "titre": "Pressions sur un documentaire", "texte": "Selon une enquête de Mediapart, des proches de l'actionnaire se sont mêlés de choix éditoriaux à BFMTV ; le directeur de la rédaction a menacé de démissionner pour refuser de modifier un documentaire, finalement diffusé sans changement.", "type": "enquête de presse", "source": "https://www.ozap.com/actu/des-journalistes-de-bfmtv-denoncent-des-interventions-des-proches-de-rodolphe-saade-sur-la-ligne-editoriale-de-la-chaine/647348" },
-        { "date": "Mars 2024", "titre": "Directeur de La Provence mis à pied", "texte": "Le directeur de la rédaction de La Provence a été mis à pied après une Une sur la visite d'Emmanuel Macron à Marseille. La rédaction a voté une grève illimitée ; il a été réintégré trois jours plus tard, puis a quitté son poste en octobre.", "type": "sanction d'un journaliste", "source": "https://www.ozap.com/actu/-la-provence-rodolphe-saade-retropedale-le-directeur-de-la-redaction-reintegre-apres-la-une-jugee-ambigue-sur-emmanuel-macron/643084" }
-      ],
-      "reponse": "BFMTV dit avoir coupé le discours « face à ces propos totalement infondés », réaffirme l'indépendance de sa rédaction et dénonce l'hostilité subie par ses reporters. Pour La Provence, CMA CGM assure que « Rodolphe Saadé n'est jamais intervenu dans cette affaire ».",
-      "reponse_source": "https://www.jeanmarcmorandini.com/node/659288"
-    },
-    "kretinsky": {
-      "nom": "Daniel Křetínský",
-      "personne": "Daniel Křetínský, milliardaire tchèque (énergie, industrie)",
-      "type": "Investisseur étranger",
-      "structure": "T18 appartient à CMI France, branche française du groupe Czech Media Invest, principalement détenu par Daniel Křetínský.",
-      "structure_source": "https://www.ariase.com/streaming/actualite/une-nouvelle-chaine-arrive-bientot-sur-la-tnt-decouvrez-son-nom-son-numero-et-sa-programmation",
-      "autres_medias": "Elle, Marianne, Télé 7 Jours, Franc-Tireur, Ici Paris, France Dimanche, Editis (2e éditeur de livres en France).",
-      "fortune": "10,2 milliards de dollars (classement Forbes, mars 2026).",
-      "fortune_source": "https://www.pse.cz/en/news/strnad-tops-czech-billionaires-with-usd31-1bn-fortune-forbes",
-      "positions": [
-        { "texte": "Aucune prise de position partisane publique en France trouvée. Son groupe s'est engagé à maintenir Marianne comme un titre défendant « les valeurs républicaines, sociales et laïques ».", "source": "https://www.cbnews.fr/medias/marianne-daniel-kretinsky-reste-natacha-polony-quitte-direction" }
-      ],
-      "faits": [
-        { "date": "Avril 2022", "titre": "Une de Marianne modifiée", "texte": "La société des rédacteurs de Marianne a dénoncé un changement de Une imposé selon elle par l'actionnaire, entre les deux tours de la présidentielle, y voyant « une attaque grave contre l'indépendance éditoriale ».", "type": "alerte des journalistes", "source": "https://www.ozap.com/actu/-marianne-les-journalistes-denoncent-un-changement-de-une-dicte-par-leur-actionnaire-daniel-kretinsky/616074" }
-      ],
-      "reponse": "La directrice de la rédaction de l'époque a démenti toute ingérence et défendu le titre choisi ; Daniel Křetínský n'a pas commenté.",
-      "reponse_source": "https://www.cbnews.fr/node/68692"
-    },
-    "ouestfrance": {
-      "nom": "Association Ouest-France (ASPDH)",
-      "personne": "Pas d'actionnaire privé : une association loi 1901",
-      "type": "Association",
-      "structure": "Novo19 appartient au groupe Sipa Ouest-France, lui-même détenu à 99,91 % par l'Association pour le soutien des principes de la démocratie humaniste. Le groupe n'a donc pas d'actionnaire à enrichir et ne peut pas être racheté.",
-      "structure_source": "https://www.lemondeinformatique.fr/actualites/lireamp-christophe-duprat-devient-dsi-du-groupe-ouest-france-80505.html",
-      "autres_medias": "Ouest-France et d'autres quotidiens régionaux, hebdomadaires locaux, radios (Hit West…).",
-      "fortune": "Sans objet. Le groupe a perdu 33,3 millions d'euros en 2025, en grande partie à cause du lancement de Novo19.",
-      "fortune_source": "https://www.breizh-info.com/2026/05/13/259974/le-groupe-sipa-ouest-france-perd-333-millions-en-2025-novo19-plombe-le-groupe-rennais-malgre-la-resistance-du-perimetre-historique/",
-      "positions": [
-        { "texte": "L'association se réclame de la « démocratie humaniste ». Son premier président, Pierre-Henri Teitgen, était une figure de la démocratie chrétienne.", "source": "https://www.cbnews.fr/node/48807" }
-      ],
-      "faits": [],
-      "reponse": "",
-      "reponse_source": ""
-    },
-    "amaury": {
-      "nom": "Famille Amaury",
-      "personne": "Marie-Odile Amaury et ses enfants Aurore et Jean-Étienne",
-      "type": "Famille",
-      "structure": "Le groupe Amaury, entièrement familial, possède L'Équipe et Amaury Sport Organisation (organisateur du Tour de France).",
-      "structure_source": "https://altss.com/profile/amaury",
-      "autres_medias": "L'Équipe (journal et chaîne), France Football, Vélo Magazine.",
-      "fortune": "Non trouvée dans les sources consultées.",
-      "fortune_source": "",
-      "positions": [
-        { "texte": "Aucune prise de position politique publique trouvée.", "source": "" }
-      ],
-      "faits": [
-        { "date": "2014", "titre": "Consigne sur le dopage", "texte": "Selon des salariés cités par le magazine Procycling, Marie-Odile Amaury aurait demandé à la rédaction de L'Équipe d'éviter le sujet du dopage (le groupe organise aussi le Tour de France).", "type": "témoignages", "source": "https://www.pressreader.com/australia/procycling/20140523/283003987834764" }
-      ],
-      "reponse": "",
-      "reponse_source": ""
+    {
+     "texte": "Aucune déclaration de soutien à un parti ou à un candidat trouvée pour la campagne 2027.",
+     "source": ""
     }
+   ],
+   "faits": [
+    {
+     "date": "Décembre 2026",
+     "titre": "Projet de rachat de M6 par TF1",
+     "texte": "Bouygues, TF1 et RTL Group ont signé le 9 décembre 2026 un protocole de négociations exclusives : M6 est valorisé 1,9 milliard d'euros. La finalisation est visée pour le second semestre 2028, sous réserve de l'accord de l'Arcom et de l'Autorité de la concurrence.",
+     "type": "concentration",
+     "source": "https://stephanelarue.com/rachat-de-m6-par-tf1-rien-ne-change-avant-2028-w9-et-gulli-en-suspens/"
+    },
+    {
+     "date": "Septembre 2019",
+     "titre": "Accusation sur la présidentielle 2007",
+     "texte": "Georges Buisson, fils de l'ancien conseiller de Nicolas Sarkozy, a affirmé sur TMC que Martin Bouygues avait demandé en 2007 de « mettre TF1 au service de l'élection » de N. Sarkozy. C'est un témoignage, pas un fait établi par une enquête ou un tribunal.",
+     "type": "accusation",
+     "source": "https://www.ozap.com/actu/georges-buisson-accuse-martin-bouygues-sur-tmc-il-a-demande-de-mettre-tf1-au-service-de-l-election-de-n-sarkozy/583385"
+    }
+   ],
+   "reponse": "Face à Xavier Niel qui jugeait les chaînes du groupe « pro-gouvernementales », le directeur de l'information de TF1 a parlé d'affirmations « infondées » : impossible selon lui de contrôler « 700 cerveaux ».",
+   "reponse_source": "https://www.ozap.com/actu/tf1-une-chaine-progouvernementale-selon-xavier-niel-thierry-thuiller-denonce-des-affirmations-infondees-meprisantes-voire-insultantes/643202"
   },
-  "chaines": [
-    { "num": 1, "nom": "TF1", "proprio": "bouygues", "genre": "Généraliste, première audience de France" },
-    { "num": 2, "nom": "France 2", "proprio": "etat", "genre": "Généraliste publique" },
-    { "num": 3, "nom": "France 3", "proprio": "etat", "genre": "Généraliste publique, régions" },
-    { "num": 4, "nom": "France 4", "proprio": "etat", "genre": "Jeunesse et spectacle vivant" },
-    { "num": 5, "nom": "France 5", "proprio": "etat", "genre": "Documentaires et magazines" },
-    { "num": 6, "nom": "M6", "proprio": "bertelsmann", "genre": "Généraliste", "note": "Rachat par TF1 en négociation (finalisation visée en 2028)." },
-    { "num": 7, "nom": "Arte", "proprio": "arte", "genre": "Culture, franco-allemande" },
-    { "num": 8, "nom": "LCP / Public Sénat", "proprio": "parlement", "genre": "Vie parlementaire et politique" },
-    { "num": 9, "nom": "W9", "proprio": "bertelsmann", "genre": "Divertissement", "note": "Pourrait être vendue si TF1 rachète M6." },
-    { "num": 10, "nom": "TMC", "proprio": "bouygues", "genre": "Divertissement, talk-shows" },
-    { "num": 11, "nom": "TFX", "proprio": "bouygues", "genre": "Divertissement, téléréalité" },
-    { "num": 12, "nom": "Gulli", "proprio": "bertelsmann", "genre": "Jeunesse", "note": "Pourrait être vendue si TF1 rachète M6." },
-    { "num": 13, "nom": "BFMTV", "proprio": "saade", "genre": "Information en continu" },
-    { "num": 14, "nom": "CNews", "proprio": "bollore", "genre": "Information en continu, débats", "note": "Mise en demeure de l'Arcom en juin 2026 pour un déséquilibre « manifeste et durable » du pluralisme." },
-    { "num": 15, "nom": "LCI", "proprio": "bouygues", "genre": "Information en continu" },
-    { "num": 16, "nom": "franceinfo", "proprio": "etat", "genre": "Information en continu publique" },
-    { "num": 17, "nom": "CStar", "proprio": "bollore", "genre": "Musique et divertissement" },
-    { "num": 18, "nom": "T18", "proprio": "kretinsky", "genre": "Généraliste (lancée en juin 2025)" },
-    { "num": 19, "nom": "Novo19", "proprio": "ouestfrance", "genre": "Société et proximité (lancée en septembre 2025)" },
-    { "num": 20, "nom": "TF1 Séries Films", "proprio": "bouygues", "genre": "Séries et films" },
-    { "num": 21, "nom": "L'Équipe", "proprio": "amaury", "genre": "Sport" },
-    { "num": 22, "nom": "6ter", "proprio": "bertelsmann", "genre": "Famille, divertissement", "note": "Pourrait être vendue si TF1 rachète M6." },
-    { "num": 23, "nom": "RMC Story", "proprio": "saade", "genre": "Magazines et débats" },
-    { "num": 24, "nom": "RMC Découverte", "proprio": "saade", "genre": "Documentaires" },
-    { "num": 25, "nom": "RMC Life", "proprio": "saade", "genre": "Art de vivre (ex-Chérie 25, rachetée en 2025)" },
-    { "num": 26, "nom": "Paris Première", "proprio": "bertelsmann", "genre": "Culture et divertissement (payante)", "note": "Seule chaîne payante de la TNT nationale. Pourrait être vendue si TF1 rachète M6." }
-  ]
+  "etat": {
+   "categorie": "public",
+   "court": "L'État",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "L'État (service public)",
+   "personne": "Pas de propriétaire privé : l'État détient tout le capital",
+   "type": "Public",
+   "structure": "France Télévisions est une société anonyme dont l'État détient directement la totalité du capital. Elle édite France 2, France 3, France 4, France 5 et franceinfo.",
+   "structure_source": "https://www.culture.gouv.fr/Thematiques/audiovisuel/qu-est-ce-que-l-audiovisuel-public",
+   "autres_medias": "Radio France, l'INA, France Médias Monde (France 24, RFI), une part d'Arte France.",
+   "fortune": "Sans objet. Financement par le budget de l'État et la publicité.",
+   "fortune_source": "",
+   "positions": [
+    {
+     "texte": "Pas de ligne politique propre : les obligations de pluralisme et d'impartialité s'appliquent. En revanche, le budget dépend du gouvernement en place : début 2026, le Premier ministre a demandé à France Télévisions des économies supplémentaires.",
+     "source": "https://www.europe1.fr/node/906753"
+    }
+   ],
+   "faits": [
+    {
+     "date": "Juin 2025",
+     "titre": "Pressions d'une ministre contre « Complément d'enquête »",
+     "texte": "La Société des journalistes de France Télévisions a accusé la ministre de la Culture Rachida Dati d'avoir fait pression sur la direction pour empêcher la diffusion d'une enquête la concernant, et d'avoir pris à partie les journalistes pendant le tournage.",
+     "type": "pression",
+     "source": "https://www.ozap.com/actu/des-atteintes-graves-a-la-liberte-de-la-presse-la-sdj-de-france-televisions-denonce-les-menaces-de-rachida-dati-depuis-la-diffusion-de-complement-d-enquete/650469"
+    },
+    {
+     "date": "2025-2026",
+     "titre": "Commission d'enquête sur la neutralité du service public",
+     "texte": "L'Assemblée nationale a mené une commission d'enquête sur « la neutralité, le fonctionnement et le financement de l'audiovisuel public ». Une partie des députés reproche au service public un manque de neutralité ; les syndicats et sociétés de journalistes y voient une mise sous pression.",
+     "type": "mise en cause",
+     "source": "https://questions.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO874480N019.html"
+    }
+   ],
+   "reponse": "Devant cette commission, les sociétés de journalistes de France Télévisions ont dit veiller à ce qu'il n'y ait « ni collusion, ni pression politique » dans la fabrication des journaux.",
+   "reponse_source": "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/ceaudio/l17ceaudio2526025_compte-rendu.pdf"
+  },
+  "arte": {
+   "categorie": "public",
+   "court": "Arte (public franco-allemand)",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Service public franco-allemand",
+   "personne": "Pas de propriétaire privé",
+   "type": "Public",
+   "structure": "Arte repose sur Arte France (France Télévisions 45 %, État 25 %, Radio France 15 %, INA 15 %) et Arte Deutschland (ARD et ZDF, les télévisions publiques allemandes).",
+   "structure_source": "https://www.unifrance.org/annuaires/societe/363056/arte-france",
+   "autres_medias": "Arte Radio, Arte France Cinéma.",
+   "fortune": "Sans objet. Financement public.",
+   "fortune_source": "",
+   "positions": [
+    {
+     "texte": "Chaîne culturelle créée par un traité entre la France et les Länder allemands (1990).",
+     "source": "https://www.culture.gouv.fr/Thematiques/audiovisuel/qu-est-ce-que-l-audiovisuel-public"
+    }
+   ],
+   "faits": [],
+   "reponse": "",
+   "reponse_source": ""
+  },
+  "parlement": {
+   "categorie": "public",
+   "court": "Le Parlement",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Assemblée nationale et Sénat",
+   "personne": "Pas de propriétaire privé",
+   "type": "Public (Parlement)",
+   "structure": "Deux sociétés distinctes partagent le canal à parts égales : LCP-Assemblée nationale et Public Sénat. Elles sont financées par chaque assemblée et, séparation des pouvoirs oblige, ne dépendent pas de l'Arcom.",
+   "structure_source": "https://www.assemblee-nationale.fr/dyn/contenu/telechargement/629077/file/Fiche%2035%20-%20LCP-AN.pdf",
+   "autres_medias": "Aucun.",
+   "fortune": "Sans objet.",
+   "fortune_source": "",
+   "positions": [
+    {
+     "texte": "Tous les groupes politiques des deux assemblées sont représentés dans leurs conseils d'administration.",
+     "source": "https://www.senat.fr/rap/a17-114-11/a17-114-117.html"
+    }
+   ],
+   "faits": [],
+   "reponse": "",
+   "reponse_source": ""
+  },
+  "bertelsmann": {
+   "categorie": "autre",
+   "court": "Bertelsmann",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Bertelsmann (Allemagne)",
+   "personne": "Fondations Bertelsmann et famille Mohn",
+   "type": "Groupe de médias étranger",
+   "structure": "M6 est contrôlé à 48,26 % par RTL Group, filiale de l'allemand Bertelsmann. Bertelsmann appartient surtout à des fondations, la famille Mohn en détenant 19,1 %. CMA CGM (famille Saadé) possède aussi 10,25 % de M6.",
+   "structure_source": "https://www.bertelsmann.com/en/company/aktionaere/",
+   "autres_medias": "Groupe M6 (M6, W9, 6ter, Gulli, Paris Première, radios RTL, RTL2, Fun Radio), Penguin Random House.",
+   "fortune": "Non renseignée : le capital est surtout détenu par des fondations.",
+   "fortune_source": "",
+   "positions": [
+    {
+     "texte": "Le patron de Bertelsmann a déclaré au Sénat qu'une ingérence dans les lignes éditoriales « ne serait pas compatible avec nos principes ».",
+     "source": "https://www.publicsenat.fr/actualites/politique/fusion-tf1-m6-une-ingerence-sur-les-lignes-editoriales-ne-serait-pas"
+    }
+   ],
+   "faits": [
+    {
+     "date": "Décembre 2026",
+     "titre": "M6 bientôt vendu à TF1",
+     "texte": "RTL Group négocie en exclusivité la vente de M6 au groupe TF1 (Bouygues). Si l'opération aboutit (visée en 2028), W9, Gulli, 6ter et Paris Première pourraient devoir quitter le groupe, la loi limitant le nombre de chaînes par groupe.",
+     "type": "concentration",
+     "source": "https://selectra.info/telecom/actualites/marche/tf1-rachat-m6-2026-streaming-chaines-tnt"
+    },
+    {
+     "date": "Janvier 2025",
+     "titre": "Les journalistes contre l'arrivée de Cyril Hanouna",
+     "texte": "Une « vaste majorité » des journalistes de M6 et RTL s'est prononcée contre l'arrivée de l'animateur dans le groupe, craignant des « conséquences néfastes » sur leur travail. La direction l'a recruté quand même.",
+     "type": "alerte des journalistes",
+     "source": "https://www.ozap.com/actu/transfert-de-cyril-hanouna-dans-le-groupe-m6-apres-karine-le-marchand-les-journalistes-de-m6-et-rtl-selevent-contre-larrivee-potentielle-de-lanimateur-de-tpmp/648504"
+    },
+    {
+     "date": "2022",
+     "titre": "« J'ai été ingérent »",
+     "texte": "Devant la commission d'enquête du Sénat sur la concentration des médias, Nicolas de Tavernost, alors patron de M6, a reconnu être intervenu sur un numéro de « Zone interdite », revendiquant un « droit d'ingérence professionnel ».",
+     "type": "intervention assumée",
+     "source": "https://www.ozap.com/actu/-zone-interdite-sur-l-islam-radical-ophelie-meunier-menacee-et-placee-sous-protection-avant-diffusion/613104"
+    }
+   ],
+   "reponse": "La direction du groupe M6 a assuré aux sociétés de journalistes que la collaboration avec Cyril Hanouna « se passe très bien » et qu'il faudra « juger sur pièce ».",
+   "reponse_source": "https://www.cbnews.fr/node/92195"
+  },
+  "bollore": {
+   "categorie": "milliardaire",
+   "court": "Vincent Bolloré",
+   "fortune_num": 10.8,
+   "fortune_unite": "Md€",
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Famille Bolloré",
+   "personne": "Vincent Bolloré (groupe dirigé par son fils Cyrille Bolloré)",
+   "type": "Famille d'industriels",
+   "structure": "Le groupe Bolloré détient 30,4 % du capital de Canal+, propriétaire de CNews et CStar.",
+   "structure_source": "https://www.ozap.com/actu/il-ny-a-pas-de-projet-politique-apres-la-tribune-anti-bollore-cyrille-bollore-denonce-un-climat-denervement-et-appelle-a-lapaisement/655283",
+   "autres_medias": "Groupe Canal+ (CNews, CStar), Europe 1, le JDD, magazines Prisma, édition (Louis Hachette Group : Grasset, Fayard…), participation dans le magazine Frontières (2026).",
+   "fortune": "10,8 milliards d'euros pour Vincent Bolloré et sa famille (13e fortune professionnelle de France, classement Challenges 2026).",
+   "fortune_source": "https://www.idealwine.net/105374-2/",
+   "positions": [
+    {
+     "texte": "Se revendique « démocrate-chrétien ». Ses détracteurs l'accusent de promouvoir des idées d'extrême droite dans ses médias et maisons d'édition.",
+     "source": "https://www.cbnews.fr/node/102343"
+    },
+    {
+     "texte": "Catholique pratiquant : il a lui-même parlé de sa foi devant la commission d'enquête de l'Assemblée (24 mars 2026) et a mis en avant en septembre 2026 un manifeste chrétien de l'« Institut de l'Espérance ». C'est pour cette raison, et seulement celle-là, que sa religion figure ici.",
+     "source": "https://lanouvelletribune.info/2026/09/candidats-de-droite-bollore-repond-a-la-polemique-et-evoque-son-manifeste-chretien/"
+    },
+    {
+     "texte": "Son fils Cyrille affirme qu'il n'y a « pas de projet politique » et rejette l'idée d'un projet « néo-fasciste ».",
+     "source": "https://www.ozap.com/actu/il-ny-a-pas-de-projet-politique-apres-la-tribune-anti-bollore-cyrille-bollore-denonce-un-climat-denervement-et-appelle-a-lapaisement/655283"
+    }
+   ],
+   "faits": [
+    {
+     "date": "14 décembre 2026",
+     "titre": "Deux amendes record pour CNews",
+     "texte": "L'Arcom a infligé 650 000 € d'amendes à CNews : 250 000 € pour des propos visant la population de Gaza et les musulmans (2025), 400 000 € pour un manque d'honnêteté dans sept émissions sur la guerre en Ukraine. La chaîne doit aussi lire un communiqué à l'antenne.",
+     "type": "sanction du régulateur",
+     "source": "https://www.ozap.com/actu/la-plus-importante-amende-jamais-infligee-a-la-chaine-larcom-condamne-cnews-a-deux-amendes-records-pour-650000-euros-au-total/658452"
+    },
+    {
+     "date": "Septembre 2026",
+     "titre": "Enquête « La Droite de Dieu »",
+     "texte": "Un livre-enquête de journalistes du Nouvel Obs (environ 150 entretiens) décrit deux réunions hebdomadaires que Vincent Bolloré piloterait avec les directeurs de ses médias, dont CNews et le JDD.",
+     "type": "enquête de presse",
+     "source": "https://lanouvelletribune.info/2026/09/candidats-de-droite-bollore-repond-a-la-polemique-et-evoque-son-manifeste-chretien/"
+    },
+    {
+     "date": "Juillet 2026",
+     "titre": "200 000 € pour incitation à la haine",
+     "texte": "L'Arcom a sanctionné CNews pour deux séquences de « 100 % Politique » jugées de nature à inciter à la haine fondée sur l'origine et la religion.",
+     "type": "sanction du régulateur",
+     "source": "https://www.ozap.com/actu/cnews-a-nouveau-sanctionnee-par-larcom-200000-euros-pour-incitation-a-la-haine-fondee-sur-lorigine-et-la-religion/656251"
+    },
+    {
+     "date": "Juin 2026",
+     "titre": "Mise en demeure pour manque de pluralisme",
+     "texte": "Saisie par Reporters sans frontières, l'Arcom a mis CNews en demeure pour manquement au pluralisme des courants de pensée, en relevant un déséquilibre « manifeste et durable ». Le même mois, la Cour européenne des droits de l'homme a jugé qu'une précédente mise en demeure ne violait pas la liberté d'expression.",
+     "type": "sanction du régulateur",
+     "source": "https://www.vie-publique.fr/en-bref/303714-larcom-adresse-une-mise-en-demeure-la-chaine-cnews"
+    },
+    {
+     "date": "Mai 2026",
+     "titre": "Menace contre des signataires d'une tribune",
+     "texte": "Après une tribune de 600 professionnels du cinéma contre l'influence de Vincent Bolloré, le patron de Canal+, Maxime Saada, a menacé de ne plus financer les signataires.",
+     "type": "pression",
+     "source": "https://www.boursedirect.fr/fr/actualites/categorie/economie/l-empire-mediatique-et-culturel-de-vincent-bollore-afp-74c4c2efe53579817ebcd786cd96415eb0a8a14c"
+    },
+    {
+     "date": "2016",
+     "titre": "Grève d'iTélé",
+     "texte": "Après une longue grève de sa rédaction, la chaîne iTélé a été remplacée par CNews.",
+     "type": "alerte des journalistes",
+     "source": "https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/cetnt/l16cetnt2324010_compte-rendu.pdf"
+    }
+   ],
+   "reponse": "CNews conteste les amendes devant le Conseil d'État, « dénonce » la sanction et réaffirme « son indépendance éditoriale ». Vincent Bolloré nie intervenir dans les choix éditoriaux de ses médias.",
+   "reponse_source": "https://www.sudradio.fr/societe/deux-amendes-record-pour-cnews-dont-le-dossier-salourdit"
+  },
+  "saade": {
+   "categorie": "milliardaire",
+   "court": "Rodolphe Saadé",
+   "fortune_num": 31.5,
+   "fortune_unite": "Md€",
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Famille Saadé",
+   "personne": "Rodolphe Saadé (PDG de l'armateur CMA CGM)",
+   "type": "Famille d'industriels",
+   "structure": "CMA Media, filiale de CMA CGM, a racheté BFMTV, RMC Story et RMC Découverte (2024), puis Chérie 25, devenue RMC Life (2025). CMA CGM est détenu à environ 73 % par la holding de la famille Saadé.",
+   "structure_source": "https://lessentieldeleco.fr/9192-combien-gagne-rodolphe-saade/",
+   "autres_medias": "BFMTV, BFM Business, RMC, RMC Story, RMC Découverte, RMC Life, La Provence, La Tribune, Corse-Matin, 10 % de M6, participations dans Brut.",
+   "fortune": "31,5 milliards d'euros (5e fortune professionnelle de France, classement Challenges 2026).",
+   "fortune_source": "https://fashionunited.fr/actualite/people/bernard-arnault-redevient-la-1ere-fortune-professionnelle-de-france-selon-challenges/2026070842308",
+   "positions": [
+    {
+     "texte": "Réputé proche d'Emmanuel Macron, avec des tensions à l'automne 2026 autour d'une surtaxe visant les armateurs. Aucune prise de position partisane publique trouvée.",
+     "source": "https://www.lalibre.be/economie/entreprises-startup/2026/10/01/fin-de-la-bromance-entre-macron-et-saade-a-cause-dune-nouvelle-taxe-LXMK4MTL45F3ZHTWPTNY6VP7HE/"
+    }
+   ],
+   "faits": [
+    {
+     "date": "5 décembre 2026",
+     "titre": "Discours de Mélenchon coupé au Havre",
+     "texte": "BFMTV a interrompu la retransmission du meeting de Jean-Luc Mélenchon peu après que celui-ci a mis en cause Rodolphe Saadé et l'indépendance de la rédaction.",
+     "type": "coupure d'antenne",
+     "source": "https://www.ozap.com/actu/ces-accusations-sont-dune-extreme-gravite-bfmtv-interrompt-le-discours-de-jean-luc-melenchon-en-plein-meeting-et-denonce-des-attaques-contre-la-liberte-de-la-presse/658314"
+    },
+    {
+     "date": "Janvier 2025",
+     "titre": "Vidéo supprimée après des appels de LVMH",
+     "texte": "Les sociétés des journalistes de BFMTV, BFM Business, RMC et La Tribune ont dénoncé des ingérences de l'actionnaire, notamment la suppression d'une enquête vidéo de BFM Business à la demande de la direction, après des appels de LVMH.",
+     "type": "alerte des journalistes",
+     "source": "https://www.ozap.com/actu/bfm/648492"
+    },
+    {
+     "date": "Octobre 2024",
+     "titre": "Pressions sur un documentaire",
+     "texte": "Selon une enquête de Mediapart, des proches de l'actionnaire se sont mêlés de choix éditoriaux à BFMTV ; le directeur de la rédaction a menacé de démissionner pour refuser de modifier un documentaire, finalement diffusé sans changement.",
+     "type": "enquête de presse",
+     "source": "https://www.ozap.com/actu/des-journalistes-de-bfmtv-denoncent-des-interventions-des-proches-de-rodolphe-saade-sur-la-ligne-editoriale-de-la-chaine/647348"
+    },
+    {
+     "date": "Mars 2024",
+     "titre": "Directeur de La Provence mis à pied",
+     "texte": "Le directeur de la rédaction de La Provence a été mis à pied après une Une sur la visite d'Emmanuel Macron à Marseille. La rédaction a voté une grève illimitée ; il a été réintégré trois jours plus tard, puis a quitté son poste en octobre.",
+     "type": "sanction d'un journaliste",
+     "source": "https://www.ozap.com/actu/-la-provence-rodolphe-saade-retropedale-le-directeur-de-la-redaction-reintegre-apres-la-une-jugee-ambigue-sur-emmanuel-macron/643084"
+    }
+   ],
+   "reponse": "BFMTV dit avoir coupé le discours « face à ces propos totalement infondés », réaffirme l'indépendance de sa rédaction et dénonce l'hostilité subie par ses reporters. Pour La Provence, CMA CGM assure que « Rodolphe Saadé n'est jamais intervenu dans cette affaire ».",
+   "reponse_source": "https://www.jeanmarcmorandini.com/node/659288"
+  },
+  "kretinsky": {
+   "categorie": "milliardaire",
+   "court": "Daniel Křetínský",
+   "fortune_num": 10.2,
+   "fortune_unite": "Md$",
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Daniel Křetínský",
+   "personne": "Daniel Křetínský, milliardaire tchèque (énergie, industrie)",
+   "type": "Investisseur étranger",
+   "structure": "T18 appartient à CMI France, branche française du groupe Czech Media Invest, principalement détenu par Daniel Křetínský.",
+   "structure_source": "https://www.ariase.com/streaming/actualite/une-nouvelle-chaine-arrive-bientot-sur-la-tnt-decouvrez-son-nom-son-numero-et-sa-programmation",
+   "autres_medias": "Elle, Marianne, Télé 7 Jours, Franc-Tireur, Ici Paris, France Dimanche, Editis (2e éditeur de livres en France).",
+   "fortune": "10,2 milliards de dollars (classement Forbes, mars 2026).",
+   "fortune_source": "https://www.pse.cz/en/news/strnad-tops-czech-billionaires-with-usd31-1bn-fortune-forbes",
+   "positions": [
+    {
+     "texte": "Aucune prise de position partisane publique en France trouvée. Son groupe s'est engagé à maintenir Marianne comme un titre défendant « les valeurs républicaines, sociales et laïques ».",
+     "source": "https://www.cbnews.fr/medias/marianne-daniel-kretinsky-reste-natacha-polony-quitte-direction"
+    }
+   ],
+   "faits": [
+    {
+     "date": "Avril 2022",
+     "titre": "Une de Marianne modifiée",
+     "texte": "La société des rédacteurs de Marianne a dénoncé un changement de Une imposé selon elle par l'actionnaire, entre les deux tours de la présidentielle, y voyant « une attaque grave contre l'indépendance éditoriale ».",
+     "type": "alerte des journalistes",
+     "source": "https://www.ozap.com/actu/-marianne-les-journalistes-denoncent-un-changement-de-une-dicte-par-leur-actionnaire-daniel-kretinsky/616074"
+    }
+   ],
+   "reponse": "La directrice de la rédaction de l'époque a démenti toute ingérence et défendu le titre choisi ; Daniel Křetínský n'a pas commenté.",
+   "reponse_source": "https://www.cbnews.fr/node/68692"
+  },
+  "ouestfrance": {
+   "categorie": "autre",
+   "court": "Association Ouest-France",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Association Ouest-France (ASPDH)",
+   "personne": "Pas d'actionnaire privé : une association loi 1901",
+   "type": "Association",
+   "structure": "Novo19 appartient au groupe Sipa Ouest-France, lui-même détenu à 99,91 % par l'Association pour le soutien des principes de la démocratie humaniste. Le groupe n'a donc pas d'actionnaire à enrichir et ne peut pas être racheté.",
+   "structure_source": "https://www.lemondeinformatique.fr/actualites/lireamp-christophe-duprat-devient-dsi-du-groupe-ouest-france-80505.html",
+   "autres_medias": "Ouest-France et d'autres quotidiens régionaux, hebdomadaires locaux, radios (Hit West…).",
+   "fortune": "Sans objet. Le groupe a perdu 33,3 millions d'euros en 2025, en grande partie à cause du lancement de Novo19.",
+   "fortune_source": "https://www.breizh-info.com/2026/05/13/259974/le-groupe-sipa-ouest-france-perd-333-millions-en-2025-novo19-plombe-le-groupe-rennais-malgre-la-resistance-du-perimetre-historique/",
+   "positions": [
+    {
+     "texte": "L'association se réclame de la « démocratie humaniste ». Son premier président, Pierre-Henri Teitgen, était une figure de la démocratie chrétienne.",
+     "source": "https://www.cbnews.fr/node/48807"
+    }
+   ],
+   "faits": [],
+   "reponse": "",
+   "reponse_source": ""
+  },
+  "amaury": {
+   "categorie": "autre",
+   "court": "Famille Amaury",
+   "fortune_num": null,
+   "fortune_unite": null,
+   "photo": "",
+   "photo_credit": "",
+   "nom": "Famille Amaury",
+   "personne": "Marie-Odile Amaury et ses enfants Aurore et Jean-Étienne",
+   "type": "Famille",
+   "structure": "Le groupe Amaury, entièrement familial, possède L'Équipe et Amaury Sport Organisation (organisateur du Tour de France).",
+   "structure_source": "https://altss.com/profile/amaury",
+   "autres_medias": "L'Équipe (journal et chaîne), France Football, Vélo Magazine.",
+   "fortune": "Non trouvée dans les sources consultées.",
+   "fortune_source": "",
+   "positions": [
+    {
+     "texte": "Aucune prise de position politique publique trouvée.",
+     "source": ""
+    }
+   ],
+   "faits": [
+    {
+     "date": "2014",
+     "titre": "Consigne sur le dopage",
+     "texte": "Selon des salariés cités par le magazine Procycling, Marie-Odile Amaury aurait demandé à la rédaction de L'Équipe d'éviter le sujet du dopage (le groupe organise aussi le Tour de France).",
+     "type": "témoignages",
+     "source": "https://www.pressreader.com/australia/procycling/20140523/283003987834764"
+    }
+   ],
+   "reponse": "",
+   "reponse_source": ""
+  }
+ },
+ "chaines": [
+  {
+   "num": 1,
+   "nom": "TF1",
+   "proprio": "bouygues",
+   "genre": "Généraliste, première audience de France"
+  },
+  {
+   "num": 2,
+   "nom": "France 2",
+   "proprio": "etat",
+   "genre": "Généraliste publique"
+  },
+  {
+   "num": 3,
+   "nom": "France 3",
+   "proprio": "etat",
+   "genre": "Généraliste publique, régions"
+  },
+  {
+   "num": 4,
+   "nom": "France 4",
+   "proprio": "etat",
+   "genre": "Jeunesse et spectacle vivant"
+  },
+  {
+   "num": 5,
+   "nom": "France 5",
+   "proprio": "etat",
+   "genre": "Documentaires et magazines"
+  },
+  {
+   "num": 6,
+   "nom": "M6",
+   "proprio": "bertelsmann",
+   "genre": "Généraliste",
+   "note": "Rachat par TF1 en négociation (finalisation visée en 2028)."
+  },
+  {
+   "num": 7,
+   "nom": "Arte",
+   "proprio": "arte",
+   "genre": "Culture, franco-allemande"
+  },
+  {
+   "num": 8,
+   "nom": "LCP / Public Sénat",
+   "proprio": "parlement",
+   "genre": "Vie parlementaire et politique"
+  },
+  {
+   "num": 9,
+   "nom": "W9",
+   "proprio": "bertelsmann",
+   "genre": "Divertissement",
+   "note": "Pourrait être vendue si TF1 rachète M6."
+  },
+  {
+   "num": 10,
+   "nom": "TMC",
+   "proprio": "bouygues",
+   "genre": "Divertissement, talk-shows"
+  },
+  {
+   "num": 11,
+   "nom": "TFX",
+   "proprio": "bouygues",
+   "genre": "Divertissement, téléréalité"
+  },
+  {
+   "num": 12,
+   "nom": "Gulli",
+   "proprio": "bertelsmann",
+   "genre": "Jeunesse",
+   "note": "Pourrait être vendue si TF1 rachète M6."
+  },
+  {
+   "num": 13,
+   "nom": "BFMTV",
+   "proprio": "saade",
+   "genre": "Information en continu"
+  },
+  {
+   "num": 14,
+   "nom": "CNews",
+   "proprio": "bollore",
+   "genre": "Information en continu, débats",
+   "note": "Mise en demeure de l'Arcom en juin 2026 pour un déséquilibre « manifeste et durable » du pluralisme."
+  },
+  {
+   "num": 15,
+   "nom": "LCI",
+   "proprio": "bouygues",
+   "genre": "Information en continu"
+  },
+  {
+   "num": 16,
+   "nom": "franceinfo",
+   "proprio": "etat",
+   "genre": "Information en continu publique"
+  },
+  {
+   "num": 17,
+   "nom": "CStar",
+   "proprio": "bollore",
+   "genre": "Musique et divertissement"
+  },
+  {
+   "num": 18,
+   "nom": "T18",
+   "proprio": "kretinsky",
+   "genre": "Généraliste (lancée en juin 2025)"
+  },
+  {
+   "num": 19,
+   "nom": "Novo19",
+   "proprio": "ouestfrance",
+   "genre": "Société et proximité (lancée en septembre 2025)"
+  },
+  {
+   "num": 20,
+   "nom": "TF1 Séries Films",
+   "proprio": "bouygues",
+   "genre": "Séries et films"
+  },
+  {
+   "num": 21,
+   "nom": "L'Équipe",
+   "proprio": "amaury",
+   "genre": "Sport"
+  },
+  {
+   "num": 22,
+   "nom": "6ter",
+   "proprio": "bertelsmann",
+   "genre": "Famille, divertissement",
+   "note": "Pourrait être vendue si TF1 rachète M6."
+  },
+  {
+   "num": 23,
+   "nom": "RMC Story",
+   "proprio": "saade",
+   "genre": "Magazines et débats"
+  },
+  {
+   "num": 24,
+   "nom": "RMC Découverte",
+   "proprio": "saade",
+   "genre": "Documentaires"
+  },
+  {
+   "num": 25,
+   "nom": "RMC Life",
+   "proprio": "saade",
+   "genre": "Art de vivre (ex-Chérie 25, rachetée en 2025)"
+  },
+  {
+   "num": 26,
+   "nom": "Paris Première",
+   "proprio": "bertelsmann",
+   "genre": "Culture et divertissement (payante)",
+   "note": "Seule chaîne payante de la TNT nationale. Pourrait être vendue si TF1 rachète M6."
+  }
+ ]
 }

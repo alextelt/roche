@@ -7,199 +7,303 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Les 26 chaînes de la TNT, et qui les possède : fortune, positions publiques, sanctions et atteintes à l'indépendance des rédactions. Tout est sourcé.">
+<meta name="description" content="Les 26 chaînes de la TNT et qui se cache derrière : fortune, positions publiques, sanctions et pressions sur les rédactions. Un podium des milliardaires et un jeu. Tout est sourcé.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* Plan : une télécommande. 26 touches numérotées comme la TNT, chacune marquée du propriétaire ;
-   au clic, la fiche du propriétaire s'ouvre dessous. Même palette que roche.pw.
-   Les teintes des propriétaires sont arbitraires et volontairement éloignées des couleurs de partis. */
+/* Plan : un mur d'écrans de télé. Trois couleurs seulement, par type de propriétaire :
+   or = milliardaire, vert = service public, gris = autre (groupe, famille, association).
+   Au clic, l'écran s'agrandit puis se lève pour montrer qui se cache derrière. */
 :root {
-  --paper: #f2f5f3; --card: #ffffff; --ink: #18211d; --muted: #55625c;
-  --cloth: #2e6b57; --cloth-soft: #dbe9e2; --stamp: #f4b81c; --line: #c9d6cf;
-  --alerte: #9b3b2f;
+  --paper: #f2f5f3; --card: #ffffff; --ink: #18211d; --muted: #55625c; --line: #c9d6cf;
+  --ecran: #141a17; --ecran-txt: #f2f5f3; --tv: #18211d;
+  --or: #f4b81c; --or-ink: #18211d; --public: #2e6b57; --autre: #8b968f; --alerte: #9b3b2f; --ok: #2e6b57;
   --display: "Bowlby One", "Arial Black", Impact, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #111815; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8;
-    --cloth: #6fbf9f; --cloth-soft: #22342c; --line: #2d3c35; --alerte: #e08a7c; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --paper: #0f1412; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8; --line: #2d3c35;
+    --ecran: #050807; --tv: #2b3631; --public: #6fbf9f; --autre: #7c8983; --alerte: #e08a7c; --ok: #6fbf9f; color-scheme: dark; }
 }
-* { box-sizing: border-box; }
+:root[data-theme="dark"] { --paper: #0f1412; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8; --line: #2d3c35;
+  --ecran: #050807; --tv: #2b3631; --public: #6fbf9f; --autre: #7c8983; --alerte: #e08a7c; --ok: #6fbf9f; color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
-a { color: var(--cloth); text-underline-offset: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 48px; }
-.retour { display: inline-block; margin-top: 22px; font-weight: 700; font-size: .92rem; }
-header { padding: 16px 0 18px; display: grid; gap: 10px; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: .95; margin: 0; text-wrap: balance; }
-h1 span { color: var(--cloth); }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); overflow-x: clip; }
+a { color: var(--public); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, label:focus-within { outline: 3px solid var(--or); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 48px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.05; margin: 44px 0 6px; }
+.sous { margin: 0 0 16px; color: var(--muted); }
+.btn { font: 700 1rem var(--body); min-height: 48px; padding: 10px 20px; border-radius: 10px; border: 3px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn.or { background: var(--or); color: var(--or-ink); border-color: var(--or-ink); }
+.btn:hover { transform: translateY(-1px); }
+[data-cat="milliardaire"] { --cat: var(--or); --cat-ink: var(--or-ink); }
+[data-cat="public"] { --cat: var(--public); --cat-ink: #fff; }
+[data-cat="autre"] { --cat: var(--autre); --cat-ink: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.retour { display: inline-block; margin-top: 20px; font-weight: 700; font-size: .92rem; }
+.haut { padding: 14px 0 6px; display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: .95; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; background: var(--or); color: var(--or-ink); padding: 0 .15em; border-radius: 6px; }
 .lede { margin: 0; max-width: 62ch; color: var(--muted); }
-h2 { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 30px 0 12px; line-height: 1.1; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.legende { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 6px 0 0; padding: 0; list-style: none; font-size: .92rem; }
+.legende li { display: flex; align-items: center; gap: 8px; }
+.legende i { width: 16px; height: 16px; border-radius: 4px; background: var(--cat); }
+</style>
+<a class="retour" href="/">← roche.pw</a>
+<header class="haut">
+  <h1>À qui appartient <em>ta télé</em>&nbsp;?</h1>
+  <p class="lede">26 chaînes sur la TNT, et derrière chacune, un propriétaire. Touche un écran pour voir qui se cache derrière : sa fortune, ses positions publiques, et les pressions sur les rédactions qui ont été documentées. Tout est sourcé.</p>
+  <div class="actions">
+    <button class="btn or" type="button" id="lancer">Lance le jeu : à qui appartient cette chaîne ?</button>
+    <a class="btn" href="#podium">Voir le podium</a>
+  </div>
+  <ul class="legende">
+    <li data-cat="milliardaire"><i></i>Milliardaire</li>
+    <li data-cat="public"><i></i>Service public</li>
+    <li data-cat="autre"><i></i>Autre propriétaire (groupe, famille, association)</li>
+  </ul>
+</header>
 
-/* Propriétaires : une teinte chacun */
-[data-p="bouygues"]    { --p: #c2703d; }
-[data-p="etat"]        { --p: #5b6b73; }
-[data-p="arte"]        { --p: #7e8f5a; }
-[data-p="parlement"]   { --p: #8a7f6a; }
-[data-p="bertelsmann"] { --p: #b0894a; }
-[data-p="bollore"]     { --p: #4b4e7a; }
-[data-p="saade"]       { --p: #2f7f86; }
-[data-p="kretinsky"]   { --p: #8a5a7a; }
-[data-p="ouestfrance"] { --p: #5f8c6a; }
-[data-p="amaury"]      { --p: #a3564a; }
+<style>
+.mur { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; margin-top: 22px; }
+.tv { display: grid; gap: 0; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.tv .boite { background: var(--tv); border-radius: 14px; padding: 7px 7px 0; }
+.tv .ecran { position: relative; aspect-ratio: 16 / 10; background: var(--ecran); border-radius: 8px; color: var(--ecran-txt);
+  display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 0 22px rgba(0,0,0,.7); }
+.tv .ecran::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 2px, transparent 2px 4px); pointer-events: none; }
+.tv .num { position: absolute; top: 6px; left: 9px; font: 700 .8rem var(--body); color: #9fb0a8; }
+.tv .nom { font-family: var(--display); font-size: clamp(1rem, 3.4vw, 1.3rem); line-height: 1; text-align: center; padding: 0 8px; text-wrap: balance; }
+.tv .pied { display: flex; align-items: center; gap: 7px; padding: 6px 6px 8px; color: #e5ece8; font-size: .8rem; line-height: 1.15; }
+.tv .pied i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--cat); box-shadow: 0 0 8px var(--cat); }
+.tv .pied span { color: #9fb0a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv:hover .ecran { background: #1d2723; }
+.tv:hover .boite { transform: translateY(-2px); }
+.tv .boite { transition: transform .12s ease; }
+</style>
+<section aria-labelledby="t-mur">
+  <h2 id="t-mur" style="margin-top:34px">Les 26 chaînes</h2>
+  <div class="mur" id="mur"></div>
+</section>
 
-/* Barre de concentration */
-.concentration { display: flex; height: 46px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; }
-.concentration button { border: 0; border-right: 2px solid var(--card); background: var(--p); color: #fff; font: 700 .8rem var(--body); cursor: pointer; padding: 0 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.concentration button:last-child { border-right: 0; }
-.concentration button:hover { filter: brightness(1.1); }
-.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); }
-.legende li { display: flex; align-items: center; gap: 6px; }
-.legende i { width: 12px; height: 12px; border-radius: 3px; background: var(--p); display: inline-block; }
+<style>
+.tris { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.tris [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.tri { font: 700 .95rem var(--body); min-height: 44px; padding: 6px 14px; border-radius: 99px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.tri[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.case { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; margin-left: auto; cursor: pointer; }
+.case input { width: 22px; height: 22px; accent-color: var(--public); }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; max-width: 720px; margin: 0 auto; }
+.marche { display: grid; justify-items: center; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.marche .portrait { width: min(110px, 26vw); }
+.marche b { text-align: center; line-height: 1.15; }
+.marche .val { font-family: var(--display); font-size: clamp(1.1rem, 4vw, 1.6rem); line-height: 1; }
+.marche .bloc { width: 100%; background: var(--cat); color: var(--cat-ink); border-radius: 10px 10px 0 0; display: grid; place-items: start center; padding-top: 8px;
+  font-family: var(--display); font-size: clamp(1.6rem, 6vw, 2.6rem); border: 3px solid var(--ink); border-bottom: 0; }
+.marche[data-rang="1"] .bloc { height: 150px; } .marche[data-rang="2"] .bloc { height: 105px; } .marche[data-rang="3"] .bloc { height: 72px; }
+.sol { height: 6px; background: var(--ink); border-radius: 3px; max-width: 720px; margin: 0 auto 18px; }
+.classement { list-style: none; padding: 0; margin: 0 auto; max-width: 720px; display: grid; gap: 8px; }
+.classement button { width: 100%; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; text-align: left;
+  background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; color: inherit; cursor: pointer; }
+.classement .rg { font-family: var(--display); font-size: 1.2rem; }
+.classement .barre { grid-column: 2 / 4; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.classement .barre i { display: block; height: 100%; background: var(--cat); }
+.classement .v { font-weight: 700; white-space: nowrap; }
+.nb { font-size: .85rem; color: var(--muted); margin: 10px auto 0; max-width: 720px; }
+</style>
+<section aria-labelledby="t-podium" id="podium">
+  <h2 id="t-podium">Le podium</h2>
+  <p class="sous">Qui possède le plus de chaînes ? Change le critère pour refaire le classement.</p>
+  <div class="tris">
+    <div role="tablist" aria-label="Critère de tri">
+      <button class="tri" role="tab" type="button" data-tri="chaines" aria-selected="true">Nombre de chaînes</button>
+      <button class="tri" role="tab" type="button" data-tri="fortune" aria-selected="false">Fortune</button>
+      <button class="tri" role="tab" type="button" data-tri="faits" aria-selected="false">Faits recensés</button>
+    </div>
+    <label class="case"><input type="checkbox" id="seulsMilliardaires" checked> Milliardaires seulement</label>
+  </div>
+  <div class="podium" id="podiumMarches"></div>
+  <div class="sol"></div>
+  <ol class="classement" id="classement"></ol>
+  <p class="nb" id="nbTri"></p>
+</section>
 
-/* Télécommande */
-.telecommande { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.touche {
-  display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left;
-  background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px;
-  cursor: pointer; font: inherit; transition: transform .12s ease, box-shadow .12s ease; border-left: 10px solid var(--p);
-}
-.touche:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); }
-.touche[aria-pressed="true"] { background: var(--cloth-soft); box-shadow: 0 4px 0 var(--stamp); }
-@media (prefers-reduced-motion: reduce) { .touche { transition: none; } .touche:hover { transform: none; } }
-.touche .n { grid-row: span 2; font-family: var(--display); font-size: 1.6rem; line-height: 1; min-width: 1.6em; text-align: center; }
-.touche .c { font-weight: 700; line-height: 1.15; }
-.touche .o { font-size: .8rem; color: var(--muted); line-height: 1.2; }
+<style>
+.methode { margin-top: 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.methode h2 { color: var(--ink); }
+.methode ul { padding-left: 18px; display: grid; gap: 6px; }
+.erreur { color: var(--alerte); font-weight: 700; }
+</style>
+<section class="methode">
+  <h2>Comment cette page est faite</h2>
+  <ul>
+    <li>Même grille pour tous les propriétaires, privés comme publics. Pour les chaînes publiques, ce sont les pressions venues du gouvernement ou des élus qui sont recensées.</li>
+    <li>Une accusation n'est pas une condamnation. Chaque fait indique d'où il vient (régulateur, journalistes, enquête de presse, témoignage) et, quand elle existe, la version de la chaîne ou du propriétaire.</li>
+    <li>Les positions politiques se limitent à ce que les propriétaires ont dit ou fait publiquement. Pas d'étiquette collée par nous.</li>
+    <li>La religion n'est pas un critère ici. Elle n'apparaît que lorsque le propriétaire relie lui-même publiquement sa foi à son projet médiatique.</li>
+    <li>Fortunes : classement Challenges 2026 des fortunes professionnelles (Forbes, en dollars, pour Daniel Křetínský). « Faits recensés » compte les faits listés sur cette page, pas la gravité de chacun.</li>
+    <li>« Aucun fait trouvé » veut dire : rien dans les sources consultées, pas forcément rien du tout.</li>
+  </ul>
+  <p id="maj"></p>
+</section>
+</div>
 
-/* Fiche */
-.fiche { margin-top: 26px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; scroll-margin-top: 12px; }
-.fiche[hidden] { display: none; }
-.bandeau { background: var(--p); color: #fff; padding: 16px clamp(16px, 3vw, 26px); display: grid; gap: 4px; }
-.bandeau small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; opacity: .9; }
-.bandeau strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.02; }
-.bandeau span { opacity: .95; }
+<style>
+dialog { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(760px, 100vw - 16px); max-height: calc(100dvh - 16px); overflow: visible; }
+dialog::backdrop { background: rgba(8, 12, 10, .78); }
+dialog[open] .carte { animation: zoom .38s cubic-bezier(.2, .9, .3, 1.1); }
+@keyframes zoom { from { transform: scale(.25); opacity: 0; } to { transform: none; opacity: 1; } }
+.carte { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; }
+.croix { position: sticky; top: 8px; float: right; margin: 8px 8px -52px 0; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: 700 1.3rem var(--body); cursor: pointer; }
+.scene { position: relative; background: var(--tv); padding: 12px 12px 0; border-radius: 15px 15px 0 0; }
+.scene .zone { position: relative; }
+.scene .derriere { min-height: clamp(190px, 42vw, 330px); border-radius: 10px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--cat) 55%, #fff) 0%, var(--cat) 70%);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 3vw, 24px); padding: clamp(12px, 4vw, 32px); color: var(--cat-ink); overflow: hidden; }
+.scene .derriere .portrait { width: clamp(90px, 26vw, 190px); }
+.scene .qui { display: grid; gap: 4px; }
+.scene .qui small { font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.scene .qui strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 5.5vw, 2.6rem); line-height: 1; }
+.scene .qui .fort { font-family: var(--display); font-size: clamp(1.2rem, 4.5vw, 2rem); line-height: 1; margin-top: 6px; }
+.scene .qui span { font-size: .95rem; }
+.scene .rideau { position: absolute; inset: 0; border-radius: 10px; background: var(--ecran); color: var(--ecran-txt);
+  display: grid; place-items: center; transition: transform .7s cubic-bezier(.6, 0, .3, 1) .35s; transform-origin: top; box-shadow: inset 0 0 40px rgba(0,0,0,.8); }
+.scene .rideau::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, transparent 2px 4px); border-radius: 10px; }
+.scene .rideau b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 4rem); line-height: 1; text-align: center; }
+.scene .rideau small { position: absolute; top: 10px; left: 14px; font-weight: 700; color: #9fb0a8; }
+.scene.leve .rideau { transform: translateY(-110%) scaleY(.2); opacity: 0; transition-property: transform, opacity; }
+.scene .pied { color: #e5ece8; font-size: .85rem; padding: 8px 4px 10px; display: flex; justify-content: space-between; gap: 10px; }
+.photo-credit { font-size: .75rem; opacity: .8; }
+.portrait svg { display: block; width: 100%; clip-path: circle(50%); }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid var(--card); }
 .corps { padding: clamp(16px, 3vw, 26px); display: grid; gap: 22px; }
 .chaine-info { background: var(--paper); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
-.chaine-info b { font-size: 1.05rem; }
 .chaine-info .note { color: var(--alerte); font-weight: 700; font-size: .92rem; }
-.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 680px) { .grille { grid-template-columns: 1fr; } }
-.bloc h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.bloc p, .bloc ul { margin: 0; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 620px) { .grille { grid-template-columns: 1fr; } }
+.bloc h3, .reponse h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bloc p, .bloc ul, .reponse p { margin: 0; }
 .bloc ul { padding-left: 18px; display: grid; gap: 8px; }
 .src { font-size: .82rem; font-weight: 700; white-space: nowrap; }
 .faits { display: grid; gap: 12px; }
 .fait { border-left: 4px solid var(--alerte); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 14px; display: grid; gap: 4px; }
 .fait .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .82rem; color: var(--muted); }
-.tag { font-weight: 700; padding: 1px 9px; border-radius: 99px; background: var(--cloth-soft); color: var(--ink); }
-.fait b { font-size: 1.02rem; }
+.tag { font-weight: 700; padding: 1px 9px; border-radius: 99px; background: var(--line); color: var(--ink); }
 .fait p { margin: 0; }
 .vide { color: var(--muted); font-style: italic; margin: 0; }
 .reponse { border: 2px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
-.reponse h3 { margin: 0 0 4px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.reponse p { margin: 0; }
 .soeurs { display: flex; flex-wrap: wrap; gap: 6px; }
-.soeurs button { font: 700 .85rem var(--body); padding: 4px 10px; border-radius: 99px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
-.soeurs button[aria-current="true"] { background: var(--stamp); color: #18211d; }
-.fermer { justify-self: start; font: 700 .95rem var(--body); background: none; border: 0; padding: 0; color: var(--cloth); cursor: pointer; text-decoration: underline; }
-
-.methode { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: .95rem; }
-.methode ul { padding-left: 18px; display: grid; gap: 6px; }
-.erreur { color: var(--alerte); font-weight: 700; }
+.soeurs button { font: 700 .85rem var(--body); min-height: 40px; padding: 4px 12px; border-radius: 99px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.soeurs button[aria-current="true"] { background: var(--or); color: var(--or-ink); }
 </style>
-</head>
-<body>
-<div class="wrap">
-  <a class="retour" href="/">← roche.pw</a>
-  <header>
-    <h1>À qui appartient <span>ta télé&nbsp;?</span></h1>
-    <p class="lede">Les 26 chaînes de la TNT. Appuie sur une touche pour voir qui la possède : sa fortune, ce qu'il a dit ou fait publiquement en politique, et les atteintes à l'indépendance des rédactions qui ont été documentées. Chaque information renvoie à sa source.</p>
-  </header>
+<dialog id="fiche" aria-label="Fiche du propriétaire"><div class="carte" id="ficheCarte"></div></dialog>
 
-  <h2>Qui possède combien de chaînes</h2>
-  <div class="concentration" id="barre" role="group" aria-label="Nombre de chaînes par propriétaire"></div>
-  <ul class="legende" id="legende"></ul>
-
-  <h2>La télécommande</h2>
-  <div class="telecommande" id="touches" role="group" aria-label="Les chaînes de la TNT"></div>
-
-  <section class="fiche" id="fiche" hidden aria-live="polite" tabindex="-1"></section>
-
-  <section class="methode">
-    <h2>Comment cette page est faite</h2>
-    <ul>
-      <li>Même grille pour tous les propriétaires, privés comme publics. Pour les chaînes publiques, ce sont les pressions venues du gouvernement ou des élus qui sont recensées.</li>
-      <li>Une accusation n'est pas une condamnation. Chaque fait indique d'où il vient (régulateur, journalistes, enquête de presse, témoignage) et, quand elle existe, la version de la chaîne ou du propriétaire.</li>
-      <li>Les positions politiques se limitent à ce que les propriétaires ont dit ou fait publiquement. Pas d'étiquette collée par nous.</li>
-      <li>La religion n'est pas un critère ici. Elle n'apparaît que lorsque le propriétaire relie lui-même publiquement sa foi à son projet médiatique.</li>
-      <li>Fortunes : classement Challenges 2026 des fortunes professionnelles (ou Forbes pour les milliardaires étrangers).</li>
-      <li>« Aucun fait trouvé » veut dire : rien dans les sources consultées, pas forcément rien du tout.</li>
-    </ul>
-    <p id="maj"></p>
-  </section>
-</div>
+<style>
+.jeu .tete { padding: 16px 64px 0 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; }
+.jeu .points { display: flex; gap: 4px; flex: 1; max-width: 260px; }
+.jeu .points i { flex: 1; height: 7px; border-radius: 4px; background: var(--line); }
+.jeu .points i.ok { background: var(--ok); } .jeu .points i.ko { background: var(--alerte); } .jeu .points i.now { background: var(--or); }
+.jeu .q { padding: 14px 18px 20px; display: grid; gap: 14px; }
+.jeu .q h3 { margin: 0; font-size: 1.1rem; }
+.jeu .petit-ecran { background: var(--tv); border-radius: 14px; padding: 8px 8px 10px; }
+.jeu .petit-ecran div { aspect-ratio: 16 / 7; background: var(--ecran); color: var(--ecran-txt); border-radius: 8px; display: grid; place-items: center; position: relative; }
+.jeu .petit-ecran b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 3.4rem); }
+.jeu .petit-ecran small { position: absolute; top: 8px; left: 12px; color: #9fb0a8; font-weight: 700; }
+.choix { display: grid; gap: 10px; }
+.choix button { font: 700 1.05rem var(--body); min-height: 56px; text-align: left; padding: 10px 16px; border-radius: 12px; border: 3px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.choix button:disabled { cursor: default; opacity: .55; }
+.choix button.bon { background: var(--ok); color: #fff; border-color: var(--ok); opacity: 1; }
+.choix button.faux { background: var(--alerte); color: #fff; border-color: var(--alerte); opacity: 1; }
+.verdict { background: var(--paper); border-radius: 10px; padding: 12px 14px; }
+.verdict p { margin: 0; }
+.fin { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 10px 0; }
+.fin strong { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 14vw, 5rem); line-height: 1; }
+.fin .actions { justify-content: center; }
+</style>
+<dialog id="jeu" class="jeu" aria-label="Jeu : à qui appartient cette chaîne ?"><div class="carte" id="jeuCarte"></div></dialog>
 
 <script>
+{
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lien = url => url ? ' <a class="src" href="' + esc(url) + '" target="_blank" rel="noopener">source ↗</a>' : "";
-let DATA, choisie = null;
+const melanger = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const nf = n => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+let D, P, tri = "chaines";
+
+/* Silhouettes : jamais de vraie photo sans crédit ; le JSON peut en fournir une (champ photo). */
+const SVG = {
+  personne: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--ecran)"/><circle cx="50" cy="38" r="17" fill="var(--cat)"/><path d="M16 88c4-20 18-30 34-30s30 10 34 30" fill="var(--cat)"/><circle cx="50" cy="50" r="47" fill="none" stroke="var(--card)" stroke-width="3"/></svg>',
+  public: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--ecran)"/><path d="M22 40 50 24l28 16z" fill="var(--cat)"/><g fill="var(--cat)"><rect x="27" y="44" width="7" height="28"/><rect x="40" y="44" width="7" height="28"/><rect x="53" y="44" width="7" height="28"/><rect x="66" y="44" width="7" height="28"/><rect x="22" y="74" width="56" height="6"/></g><circle cx="50" cy="50" r="47" fill="none" stroke="var(--card)" stroke-width="3"/></svg>',
+  groupe: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--ecran)"/><g fill="var(--cat)"><circle cx="32" cy="44" r="10"/><path d="M14 80c2-13 9-20 18-20s16 7 18 20"/><circle cx="68" cy="44" r="10"/><path d="M50 80c2-13 9-20 18-20s16 7 18 20"/><circle cx="50" cy="36" r="12"/><path d="M28 82c3-15 11-23 22-23s19 8 22 23"/></g><circle cx="50" cy="50" r="47" fill="none" stroke="var(--card)" stroke-width="3"/></svg>'
+};
+const portrait = (id) => {
+  const p = P[id];
+  if (p.photo) return '<div class="portrait"><img src="' + esc(p.photo) + '" alt="' + esc(p.court) + '"></div>';
+  const k = p.categorie === "public" ? "public" : (id === "ouestfrance" || id === "bertelsmann" || id === "amaury") ? "groupe" : "personne";
+  return '<div class="portrait">' + SVG[k] + '</div>';
+};
+const fortuneTxt = p => p.fortune_num ? nf(p.fortune_num) + " " + p.fortune_unite : "";
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-  DATA = d;
+  D = d; P = d.proprietaires;
   document.getElementById("maj").textContent = "Informations à jour au " + d.maj + ".";
-  dessinerBarre();
-  dessinerTouches();
+  mur(); podium();
+  route();
+  window.addEventListener("hashchange", route);
+}).catch(() => { document.getElementById("mur").innerHTML = '<p class="erreur">Impossible de charger les données. Recharge la page.</p>'; });
+
+function route() {
   const m = location.hash.match(/^#ch-(\d+)$/);
-  if (m) ouvrir(+m[1], false);
-}).catch(() => {
-  document.getElementById("touches").innerHTML = '<p class="erreur">Impossible de charger les données. Recharge la page.</p>';
-});
-
-function parProprio() {
-  const g = {};
-  DATA.chaines.forEach(c => (g[c.proprio] ||= []).push(c));
-  return Object.entries(g).sort((a, b) => b[1].length - a[1].length);
+  if (m) ouvrir(+m[1]);
+  else if (location.hash === "#jeu") jouer();
 }
 
-function dessinerBarre() {
-  const groupes = parProprio();
-  document.getElementById("barre").innerHTML = groupes.map(([id, cs]) => {
-    const p = DATA.proprietaires[id];
-    return '<button type="button" data-p="' + id + '" data-num="' + cs[0].num + '" style="flex:' + cs.length +
-      '" title="' + esc(p.nom) + ' : ' + cs.length + ' chaîne' + (cs.length > 1 ? 's' : '') + '" aria-label="' + esc(p.nom) + ', ' + cs.length + ' chaînes">' + cs.length + '</button>';
+/* ---------- Le mur d'écrans ---------- */
+function mur() {
+  const el = document.getElementById("mur");
+  el.innerHTML = D.chaines.map(c => {
+    const p = P[c.proprio];
+    return '<button type="button" class="tv" data-num="' + c.num + '" data-cat="' + p.categorie + '" aria-label="' + esc(c.nom) + ', chaîne ' + c.num + ' : qui se cache derrière ?">' +
+      '<span class="boite"><span class="ecran"><span class="num">' + c.num + '</span><span class="nom">' + esc(c.nom) + '</span></span>' +
+      '<span class="pied"><i></i><span>Qui est derrière ?</span></span></span></button>';
   }).join("");
-  document.getElementById("legende").innerHTML = groupes.map(([id, cs]) =>
-    '<li data-p="' + id + '"><i></i>' + esc(DATA.proprietaires[id].nom) + ' (' + cs.length + ')</li>').join("");
-  document.querySelectorAll("#barre button").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
+  el.querySelectorAll(".tv").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num, b)));
 }
 
-function dessinerTouches() {
-  document.getElementById("touches").innerHTML = DATA.chaines.map(c =>
-    '<button type="button" class="touche" data-p="' + c.proprio + '" data-num="' + c.num + '" aria-pressed="false">' +
-      '<span class="n">' + c.num + '</span><span class="c">' + esc(c.nom) + '</span><span class="o">' + esc(DATA.proprietaires[c.proprio].nom) + '</span>' +
-    '</button>').join("");
-  document.querySelectorAll(".touche").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
-}
-
-function ouvrir(num, defiler = true) {
-  const c = DATA.chaines.find(x => x.num === num);
+/* ---------- La fiche (écran agrandi qui se lève) ---------- */
+const dlg = document.getElementById("fiche");
+let origine = null;
+function ouvrir(num, depuis) {
+  const c = D.chaines.find(x => x.num === num);
   if (!c) return;
-  choisie = num;
-  const p = DATA.proprietaires[c.proprio];
-  const soeurs = DATA.chaines.filter(x => x.proprio === c.proprio);
-  document.querySelectorAll(".touche").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.num === num)));
-  history.replaceState(null, "", "#ch-" + num);
-
-  const fiche = document.getElementById("fiche");
-  fiche.dataset.p = c.proprio;
-  fiche.innerHTML =
-    '<div class="bandeau"><small>Chaîne ' + c.num + ' · ' + esc(c.nom) + ' appartient à</small><strong>' + esc(p.nom) + '</strong><span>' + esc(p.personne) + ' · ' + esc(p.type) + '</span></div>' +
+  if (depuis) origine = depuis;
+  const p = P[c.proprio];
+  const soeurs = D.chaines.filter(x => x.proprio === c.proprio);
+  const carte = document.getElementById("ficheCarte");
+  carte.dataset.cat = p.categorie;
+  carte.innerHTML =
+    '<button class="croix" type="button" aria-label="Fermer">×</button>' +
+    '<div class="scene" data-cat="' + p.categorie + '"><div class="zone">' +
+      '<div class="derriere">' + portrait(c.proprio) +
+        '<div class="qui"><small>Derrière ' + esc(c.nom) + '</small><strong>' + esc(p.court) + '</strong>' +
+          (fortuneTxt(p) ? '<span class="fort">' + fortuneTxt(p) + '</span>' : '') +
+          '<span>' + esc(p.type) + ' · ' + soeurs.length + ' chaîne' + (soeurs.length > 1 ? 's' : '') + ' sur la TNT</span>' +
+          (p.photo_credit ? '<span class="photo-credit">Photo : ' + esc(p.photo_credit) + '</span>' : '') +
+        '</div></div>' +
+      '<div class="rideau" aria-hidden="true"><small>' + c.num + '</small><b>' + esc(c.nom) + '</b></div></div>' +
+      '<div class="pied"><span>' + esc(p.nom) + '</span><span>' + esc(p.personne) + '</span></div>' +
+    '</div>' +
     '<div class="corps">' +
-      '<div class="chaine-info"><b>' + esc(c.nom) + '</b><span>' + esc(c.genre) + '</span>' + (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</div>' +
+      '<div class="chaine-info"><b>' + c.num + ' · ' + esc(c.nom) + '</b><span>' + esc(c.genre) + '</span>' + (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</div>' +
       '<div class="grille">' +
         '<div class="bloc"><h3>Comment ça appartient</h3><p>' + esc(p.structure) + lien(p.structure_source) + '</p></div>' +
         '<div class="bloc"><h3>Fortune</h3><p>' + esc(p.fortune) + lien(p.fortune_source) + '</p></div>' +
@@ -207,23 +311,142 @@ function ouvrir(num, defiler = true) {
         '<div class="bloc"><h3>Positions publiques</h3><ul>' + p.positions.map(x => '<li>' + esc(x.texte) + lien(x.source) + '</li>').join("") + '</ul></div>' +
       '</div>' +
       '<div class="bloc"><h3>Sanctions, pressions et alertes des journalistes</h3>' +
-        (p.faits.length
-          ? '<div class="faits">' + p.faits.map(f =>
-              '<article class="fait"><div class="meta"><span>' + esc(f.date) + '</span><span class="tag">' + esc(f.type) + '</span></div><b>' + esc(f.titre) + '</b><p>' + esc(f.texte) + lien(f.source) + '</p></article>').join("") + '</div>'
+        (p.faits.length ? '<div class="faits">' + p.faits.map(f =>
+          '<article class="fait"><div class="meta"><span>' + esc(f.date) + '</span><span class="tag">' + esc(f.type) + '</span></div><b>' + esc(f.titre) + '</b><p>' + esc(f.texte) + lien(f.source) + '</p></article>').join("") + '</div>'
           : '<p class="vide">Aucun fait documenté trouvé dans les sources consultées.</p>') +
       '</div>' +
       (p.reponse ? '<div class="reponse"><h3>Leur version</h3><p>' + esc(p.reponse) + lien(p.reponse_source) + '</p></div>' : '') +
-      (soeurs.length > 1 ? '<div class="bloc"><h3>Ses ' + soeurs.length + ' chaînes sur la TNT</h3><div class="soeurs">' +
+      (soeurs.length > 1 ? '<div class="bloc"><h3>Ses ' + soeurs.length + ' chaînes</h3><div class="soeurs">' +
         soeurs.map(s => '<button type="button" data-num="' + s.num + '"' + (s.num === num ? ' aria-current="true"' : '') + '>' + s.num + ' · ' + esc(s.nom) + '</button>').join("") + '</div></div>' : '') +
-      '<button type="button" class="fermer">↑ Revenir à la télécommande</button>' +
     '</div>';
-  fiche.hidden = false;
-  fiche.querySelectorAll(".soeurs button").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
-  fiche.querySelector(".fermer").addEventListener("click", () => {
-    const t = document.querySelector('.touche[data-num="' + num + '"]');
-    t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus({ preventScroll: true });
+  carte.querySelector(".croix").addEventListener("click", () => dlg.close());
+  carte.querySelectorAll(".soeurs button").forEach(b => b.addEventListener("click", () => ouvrir(+b.dataset.num)));
+  if (!dlg.open) dlg.showModal();
+  carte.scrollTop = 0;
+  // L'écran s'agrandit depuis la télé touchée, puis se lève.
+  if (origine) {
+    const r = origine.getBoundingClientRect(), d = carte.getBoundingClientRect();
+    carte.style.transformOrigin = (r.left + r.width / 2 - d.left) + "px " + (r.top + r.height / 2 - d.top) + "px";
+  }
+  carte.style.animation = "none"; void carte.offsetWidth; carte.style.animation = "";
+  const scene = carte.querySelector(".scene");
+  requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add("leve")));
+  history.replaceState(null, "", "#ch-" + num);
+}
+dlg.addEventListener("close", () => {
+  history.replaceState(null, "", location.pathname);
+  if (origine) origine.focus({ preventScroll: true });
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- Le podium ---------- */
+function podium() {
+  const seuls = document.getElementById("seulsMilliardaires").checked;
+  const lignes = Object.keys(P).filter(id => !seuls || P[id].categorie === "milliardaire").map(id => {
+    const p = P[id], n = D.chaines.filter(c => c.proprio === id).length;
+    const val = tri === "chaines" ? n : tri === "faits" ? p.faits.length : (p.fortune_num || 0);
+    const lib = tri === "chaines" ? n + " chaîne" + (n > 1 ? "s" : "") : tri === "faits" ? p.faits.length + " fait" + (p.faits.length > 1 ? "s" : "") : (p.fortune_num ? fortuneTxt(p) : "non connue");
+    return { id, p, val, lib, n };
+  }).sort((a, b) => b.val - a.val || b.n - a.n);
+  let rang = 0, prec = null;
+  lignes.forEach((l, i) => { if (l.val !== prec) { rang = i + 1; prec = l.val; } l.rang = rang; });
+  const max = Math.max(...lignes.map(l => l.val), 1);
+
+  const top = lignes.slice(0, 3);
+  const ordre = [top[1], top[0], top[2]].filter(Boolean);
+  document.getElementById("podiumMarches").innerHTML = ordre.map(l => {
+    const marche = l === top[0] ? 1 : l === top[1] ? 2 : 3;
+    return '<button type="button" class="marche" data-rang="' + marche + '" data-cat="' + l.p.categorie + '" data-id="' + l.id + '">' +
+      portrait(l.id) + '<b>' + esc(l.p.court) + '</b><span class="val">' + esc(l.lib) + '</span><span class="bloc">' + l.rang + '</span></button>';
+  }).join("");
+  document.getElementById("classement").innerHTML = lignes.map(l =>
+    '<li data-cat="' + l.p.categorie + '"><button type="button" data-id="' + l.id + '"><span class="rg">' + l.rang + '</span><span><b>' + esc(l.p.court) + '</b></span><span class="v">' + esc(l.lib) + '</span>' +
+    '<span class="barre"><i style="width:' + Math.round(100 * l.val / max) + '%"></i></span></button></li>').join("");
+  document.getElementById("nbTri").textContent =
+    tri === "fortune" ? "Fortune de Daniel Křetínský en dollars (Forbes) : les autres en euros (Challenges 2026). Les propriétaires publics ou associatifs n'ont pas de fortune personnelle."
+    : tri === "faits" ? "Nombre de faits listés sur cette page : une sanction de l'Arcom et un témoignage comptent chacun pour un."
+    : "Ex æquo : même rang. Touche un nom pour ouvrir sa fiche.";
+  document.querySelectorAll("#podiumMarches [data-id], #classement [data-id]").forEach(b => b.addEventListener("click", () => {
+    origine = b; ouvrir(D.chaines.find(c => c.proprio === b.dataset.id).num);
+  }));
+}
+document.querySelectorAll(".tri").forEach(b => b.addEventListener("click", () => {
+  tri = b.dataset.tri;
+  document.querySelectorAll(".tri").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  podium();
+}));
+document.getElementById("seulsMilliardaires").addEventListener("change", podium);
+
+/* ---------- Le jeu ---------- */
+const jeu = document.getElementById("jeu");
+const TOURS = 10;
+let manches = [], tour = 0, score = 0, resultats = [];
+function jouer() {
+  manches = melanger(D.chaines).slice(0, TOURS);
+  tour = 0; score = 0; resultats = [];
+  if (!jeu.open) jeu.showModal();
+  question();
+}
+function points() {
+  return '<div class="points">' + Array.from({ length: TOURS }, (_, i) =>
+    '<i class="' + (resultats[i] === true ? "ok" : resultats[i] === false ? "ko" : i === tour ? "now" : "") + '"></i>').join("") + '</div>';
+}
+function question() {
+  const c = manches[tour];
+  const bon = c.proprio;
+  const leurres = melanger(Object.keys(P).filter(id => id !== bon)).slice(0, 2);
+  const options = melanger([bon, ...leurres]);
+  const carte = document.getElementById("jeuCarte");
+  carte.innerHTML =
+    '<button class="croix" type="button" aria-label="Quitter le jeu">×</button>' +
+    '<div class="tete"><span>Question ' + (tour + 1) + ' / ' + TOURS + '</span>' + points() + '</div>' +
+    '<div class="q"><h3>À qui appartient cette chaîne ?</h3>' +
+      '<div class="petit-ecran"><div><small>' + c.num + '</small><b>' + esc(c.nom) + '</b></div></div>' +
+      '<div class="choix">' + options.map(id => '<button type="button" data-id="' + id + '">' + esc(P[id].court) + '</button>').join("") + '</div>' +
+      '<div id="suite"></div></div>';
+  carte.querySelector(".croix").addEventListener("click", () => jeu.close());
+  carte.querySelectorAll(".choix button").forEach(b => b.addEventListener("click", () => repondre(b, bon, c)));
+  carte.scrollTop = 0;
+  carte.querySelector(".choix button").focus({ preventScroll: true });
+}
+function repondre(b, bon, c) {
+  const juste = b.dataset.id === bon;
+  if (juste) score++;
+  resultats[tour] = juste;
+  const carte = document.getElementById("jeuCarte");
+  carte.querySelectorAll(".choix button").forEach(x => {
+    x.disabled = true;
+    if (x.dataset.id === bon) x.classList.add("bon");
+    else if (x === b) x.classList.add("faux");
   });
-  if (defiler) { fiche.scrollIntoView({ behavior: "smooth", block: "start" }); fiche.focus({ preventScroll: true }); }
+  carte.querySelector(".points").outerHTML = points();
+  const p = P[bon], n = D.chaines.filter(x => x.proprio === bon).length;
+  const dernier = tour === TOURS - 1;
+  document.getElementById("suite").innerHTML =
+    '<div class="verdict"><p><b>' + (juste ? "Bien vu !" : "Raté.") + '</b> ' + esc(c.nom) + ' appartient à ' + esc(p.nom) +
+    (fortuneTxt(p) ? ' (fortune : ' + fortuneTxt(p) + ')' : '') + ', qui possède ' + n + ' chaîne' + (n > 1 ? 's' : '') + ' sur la TNT.</p></div>' +
+    '<div class="actions" style="margin-top:12px"><button class="btn or" type="button" id="suivant">' + (dernier ? "Voir mon score" : "Chaîne suivante →") + '</button></div>';
+  const s = document.getElementById("suivant");
+  s.addEventListener("click", () => { tour++; tour < TOURS ? question() : fin(); });
+  s.focus({ preventScroll: true });
+}
+function fin() {
+  const msg = score >= 9 ? "Tu connais le paysage audiovisuel par cœur."
+    : score >= 6 ? "Pas mal ! Quelques propriétaires t'ont échappé."
+    : "Pas évident : la plupart des chaînes n'affichent pas leur propriétaire.";
+  const carte = document.getElementById("jeuCarte");
+  carte.innerHTML =
+    '<button class="croix" type="button" aria-label="Fermer">×</button>' +
+    '<div class="tete"><span>Terminé</span>' + points() + '</div>' +
+    '<div class="q fin"><strong>' + score + ' / ' + TOURS + '</strong><p>' + msg + '</p>' +
+    '<div class="actions"><button class="btn or" type="button" id="rejouer">Rejouer</button><button class="btn" type="button" id="voir">Voir les fiches</button></div></div>';
+  carte.querySelector(".croix").addEventListener("click", () => jeu.close());
+  document.getElementById("rejouer").addEventListener("click", jouer);
+  document.getElementById("voir").addEventListener("click", () => { jeu.close(); document.getElementById("mur").scrollIntoView({ behavior: "smooth" }); });
+}
+jeu.addEventListener("close", () => { if (location.hash === "#jeu") history.replaceState(null, "", location.pathname); });
+jeu.addEventListener("click", e => { if (e.target === jeu) jeu.close(); });
+document.getElementById("lancer").addEventListener("click", jouer);
 }
 </script>
 </body>
