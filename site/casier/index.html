@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le casier des candidats</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Les candidats à la présidentielle 2027 et leurs condamnations en justice : date, tribunal, peine et où en est l'affaire. Un podium du plus condamné. Tout est sourcé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f2f5f3; --card: #ffffff; --ink: #18211d; --muted: #55625c; --line: #c9d6cf;
+  --or: #f4b81c; --or-ink: #18211d; --vert: #2e6b57; --gris: #8b968f; --paf: #9b3b2f;
+  --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #0f1412; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8; --line: #2d3c35;
+    --vert: #6fbf9f; --gris: #7c8983; --paf: #e08a7c; color-scheme: dark; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); overflow-x: clip; }
+a { color: var(--vert); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, label:focus-within { outline: 3px solid var(--or); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 48px; }
+.retour { display: inline-block; margin-top: 20px; font-weight: 700; font-size: .92rem; }
+.haut { padding: 14px 0 6px; display: grid; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 8vw, 4.2rem); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; background: var(--or); color: var(--or-ink); padding: 0 .15em; border-radius: 6px; line-height: 1; display: inline-block; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.05; margin: 44px 0 6px; }
+.lede { margin: 0; max-width: 62ch; color: var(--muted); }
+.sous { margin: 0 0 16px; color: var(--muted); }
+.avert { border-left: 6px solid var(--or); background: var(--card); padding: 10px 14px; border-radius: 0 10px 10px 0; max-width: 70ch; font-size: .95rem; margin: 0; }
+
+/* Trombinoscope d'émojis */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 18px; padding: 0; list-style: none; }
+.cand { width: 100%; height: 100%; display: grid; justify-items: center; gap: 4px; padding: 16px 10px 12px; background: var(--card); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 16px; cursor: pointer; font: inherit; text-align: center; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.cand:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 var(--ink); }
+.cand:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.cand .emo { font-size: 3.4rem; line-height: 1.1; }
+.cand .nom { font-weight: 700; line-height: 1.2; }
+.cand .parti { font-size: .82rem; color: var(--muted); line-height: 1.2; }
+.cand .compte { white-space: nowrap; margin-top: 6px; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); }
+.cand .compte.zero { border-color: var(--line); color: var(--muted); }
+
+/* Fiche PAF */
+dialog { width: min(720px, 100% - 20px); max-height: min(92vh, 100dvh - 20px); padding: 0; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+dialog::backdrop { background: rgba(10, 14, 12, .65); }
+.fiche-haut { position: relative; display: grid; justify-items: center; padding: 22px 16px 14px; background: var(--card); border-bottom: 3px solid var(--ink); overflow: hidden; }
+.fermer { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 1.3rem var(--body); cursor: pointer; z-index: 3; }
+.scene { position: relative; width: 230px; height: 140px; margin-top: 4px; }
+.paf { position: absolute; inset: 0; pointer-events: none; }
+.paf svg { width: 100%; height: 100%; display: block; }
+.paf text { font-family: var(--display); }
+.fiche-emo { position: absolute; left: -26px; top: -10px; font-size: 4.2rem; line-height: 1; z-index: 2; }
+dialog[open] .fiche-emo { animation: secoue .5s .25s both; }
+dialog[open] .paf { animation: boum .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes boum { 0% { transform: scale(0) rotate(-25deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+@keyframes secoue { 0%, 100% { transform: none; } 20% { transform: translateX(-10px) rotate(-12deg); } 40% { transform: translateX(9px) rotate(10deg); } 60% { transform: translateX(-6px) rotate(-6deg); } 80% { transform: translateX(3px); } }
+.fiche-nom { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.1; margin: 10px 0 0; text-align: center; }
+.fiche-parti { color: var(--muted); margin: 2px 0 0; }
+.fiche-pourquoi { font-size: .85rem; color: var(--muted); margin: 6px 0 0; font-style: italic; }
+.fiche-corps { padding: 16px; }
+.bilan { font-weight: 700; margin: 0 0 12px; }
+.chrono { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.chrono li { background: var(--card); border: 2px solid var(--line); border-left: 8px solid var(--st); border-radius: 12px; padding: 12px 14px; }
+.chrono .tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.chrono time { font-family: var(--display); font-size: 1.05rem; }
+.chrono .jur { color: var(--muted); font-size: .9rem; }
+.chrono .motif { margin: 6px 0 4px; font-weight: 700; line-height: 1.35; }
+.chrono .peine { margin: 0; }
+.chrono .peine b { background: var(--or); color: var(--or-ink); padding: 0 4px; border-radius: 4px; }
+.chrono .parc { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+.chrono .src { font-size: .85rem; }
+.pastille { font-size: .78rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--st); color: var(--st-ink); white-space: nowrap; }
+[data-st="definitive"] { --st: var(--ink); --st-ink: var(--paper); }
+[data-st="appel"], [data-st="cassation"] { --st: var(--or); --st-ink: var(--or-ink); }
+[data-st="inconnu"] { --st: var(--gris); --st-ink: #fff; }
+.vierge { text-align: center; padding: 18px 10px; background: var(--card); border: 2px dashed var(--line); border-radius: 12px; }
+.vierge b { font-family: var(--display); font-weight: 400; font-size: 1.4rem; display: block; }
+.autres { margin-top: 16px; }
+.autres summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.autres ul { margin: 6px 0 0; padding-left: 20px; font-size: .92rem; }
+.autres li { margin-bottom: 8px; }
+.autres .t { font-weight: 700; }
+
+/* Légende */
+.legende { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 14px 0 0; list-style: none; font-size: .9rem; }
+.legende li { display: flex; align-items: center; gap: 6px; }
+
+/* Podium */
+.reglages { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 14px; }
+.reglages label { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; cursor: pointer; }
+.reglages input { width: 22px; height: 22px; accent-color: var(--vert); }
+.podium { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px; max-width: 560px; margin: 0 auto; }
+.marche { display: grid; justify-items: center; gap: 4px; text-align: center; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; }
+.marche .emo { font-size: 2.8rem; line-height: 1; }
+.marche .n { font-weight: 700; line-height: 1.15; font-size: .95rem; }
+.marche .bloc { width: 100%; border: 3px solid var(--ink); border-radius: 10px 10px 0 0; display: grid; place-items: center; font-family: var(--display); font-size: 2rem; color: var(--or-ink); }
+.marche[data-rang="1"] .bloc { height: 150px; background: var(--or); }
+.marche[data-rang="2"] .bloc { height: 110px; background: #c9d6cf; }
+.marche[data-rang="3"] .bloc { height: 80px; background: #d9b48f; }
+.marche .score { font-size: .85rem; color: var(--muted); }
+.classement { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 6px; }
+.classement button { width: 100%; display: grid; grid-template-columns: 2.2em 1.8em minmax(0, 11em) 1fr 2.2em; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; min-height: 40px; }
+.classement .r { font-family: var(--display); color: var(--muted); }
+.classement .e { font-size: 1.4rem; }
+.classement .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.classement .barre { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.classement .barre i { display: block; height: 100%; background: var(--paf); border-radius: 7px; transition: width .4s; }
+.classement .v { font-weight: 700; text-align: right; }
+.methode { margin-top: 44px; font-size: .92rem; color: var(--muted); max-width: 72ch; }
+.methode h2 { color: var(--ink); }
+.methode li { margin-bottom: 6px; }
+@media (max-width: 520px) {
+  .grille { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cand .emo { font-size: 2.8rem; }
+  .classement button { grid-template-columns: 1.8em 1.6em minmax(0, 1fr) 70px 1.8em; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="/">← roche.pw</a>
+  <header class="haut">
+    <h1>Le casier des <em>candidats</em></h1>
+    <p class="lede">Un émoji par candidat à la présidentielle 2027. Tape dessus : <b>PAF !</b> Tu vois toutes les condamnations prononcées par la justice, avec la date, le tribunal, la peine et où en est l'affaire.</p>
+    <p class="avert">Seules les <b>condamnations</b> sont listées : pas les plaintes, mises en examen, non-lieux, relaxes ou classements sans suite. Une condamnation en appel ou en cassation n'est pas encore définitive.</p>
+    <ul class="legende" aria-label="Légende">
+      <li data-st="definitive"><span class="pastille">Définitive</span></li>
+      <li data-st="appel"><span class="pastille">Appel ou cassation en cours</span></li>
+      <li data-st="inconnu"><span class="pastille">Suite non trouvée</span></li>
+    </ul>
+  </header>
+
+  <ul class="grille" id="grille" aria-label="Candidats"></ul>
+
+  <h2>Le podium du plus condamné</h2>
+  <p class="sous">Nombre de condamnations pénales. Attention : le nombre ne dit rien de la gravité. Une amende pour un propos et une peine de prison comptent chacune pour une.</p>
+  <div class="reglages">
+    <label><input type="checkbox" id="defOnly"> Condamnations définitives seulement</label>
+  </div>
+  <div class="podium" id="podium"></div>
+  <ol class="classement" id="classement"></ol>
+
+  <section class="methode">
+    <h2>Comment c'est fait</h2>
+    <ul>
+      <li><b>Qui est dedans ?</b> Les candidats déclarés ou testés dans les sondages au <span class="maj"></span>, plus quelques figures connues. Ce n'est pas la liste officielle : celle-ci n'existera qu'après la validation des parrainages par le Conseil constitutionnel.</li>
+      <li><b>Qu'est-ce qui compte ?</b> Les condamnations pénales visant la personne elle-même (pas son parti ou ses sociétés). Les décisions civiles, fiscales ou disciplinaires sont rangées à part, sous « Hors pénal », et ne comptent pas dans le podium.</li>
+      <li><b>Une affaire, une ligne.</b> On affiche la dernière décision connue et on résume le parcours (1re instance, appel, cassation).</li>
+      <li><b>« Casier vierge »</b> veut dire : aucune condamnation trouvée dans la presse et les sources publiques. Ce n'est pas un extrait de casier judiciaire, qui n'est pas public.</li>
+      <li><b>Les émojis</b> sont un clin d'œil à un trait public et inoffensif de chaque personne. Ils ne disent rien de leur casier.</li>
+      <li>Données vérifiées le <span class="maj"></span>. Une erreur, un oubli ? Chaque ligne a sa source : vérifie et signale-le.</li>
+    </ul>
+  </section>
+</div>
+
+<dialog id="fiche" aria-labelledby="ficheNom">
+  <div class="fiche-haut">
+    <button class="fermer" type="button" aria-label="Fermer" data-fermer>×</button>
+    <div class="scene" aria-hidden="true"><div class="paf" id="paf"></div><div class="fiche-emo" id="ficheEmo"></div></div>
+    <p class="fiche-nom" id="ficheNom"></p>
+    <p class="fiche-parti" id="ficheParti"></p>
+    <p class="fiche-pourquoi" id="fichePourquoi"></p>
+  </div>
+  <div class="fiche-corps" id="ficheCorps"></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const fdate = d => { const [a, m, j] = d.split("-").map(Number); return `${j === 1 ? "1er" : j} ${MOIS[m - 1]} ${a}`; };
+const ST = { definitive: "Définitive", appel: "Appel en cours", cassation: "Pourvoi en cassation", inconnu: "Suite non trouvée" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+let DATA, PAR_ID = {}, dernierBouton = null;
+
+const PAF_SVG = mot => `<svg viewBox="0 0 260 170"><polygon points="130,4 152,48 204,18 186,66 254,62 202,96 244,140 178,124 170,166 132,130 92,166 86,122 18,142 60,98 6,66 74,64 54,16 108,46" fill="#f4b81c" stroke="#18211d" stroke-width="5" stroke-linejoin="round"/><text x="134" y="106" text-anchor="middle" font-size="${mot.length > 5 ? 46 : 56}" fill="#9b3b2f" stroke="#18211d" stroke-width="2.5" paint-order="stroke">${mot}</text></svg>`;
+
+function nb(c, defOnly) { return c.condamnations.filter(x => !defOnly || x.statut === "definitive").length; }
+
+function grille() {
+  $("#grille").innerHTML = DATA.candidats.map(c => {
+    const n = nb(c, false);
+    return `<li><button class="cand" type="button" data-id="${c.id}">
+      <span class="emo" aria-hidden="true">${c.emoji}</span>
+      <span class="nom">${esc(c.nom)}</span>
+      ${c.parti ? `<span class="parti">${esc(c.parti)}</span>` : ""}
+      <span class="compte ${n ? "" : "zero"}">${n ? pluriel(n, "condamnation") : "Rien trouvé"}</span>
+    </button></li>`;
+  }).join("");
+}
+
+function ouvrir(id, bouton) {
+  const c = PAR_ID[id]; if (!c) return;
+  dernierBouton = bouton || null;
+  const n = c.condamnations.length;
+  $("#ficheEmo").textContent = c.emoji;
+  $("#ficheNom").textContent = c.nom;
+  $("#ficheParti").textContent = c.parti;
+  $("#fichePourquoi").textContent = `${c.emoji} = ${c.pourquoi}`;
+  $("#paf").innerHTML = PAF_SVG(n ? "PAF !" : "PFIOU");
+  let html;
+  if (n) {
+    const defs = c.condamnations.filter(x => x.statut === "definitive").length;
+    html = `<p class="bilan">${pluriel(n, "condamnation")} trouvée${n > 1 ? "s" : ""}, dont ${defs} définitive${defs > 1 ? "s" : ""}.</p><ol class="chrono">` +
+      c.condamnations.map(x => `<li data-st="${x.statut}">
+        <div class="tete"><time datetime="${x.date}">${fdate(x.date)}</time><span class="jur">${esc(x.juridiction)}</span><span class="pastille">${ST[x.statut]}</span></div>
+        <p class="motif">${esc(x.motif)}</p>
+        <p class="peine">Verdict : <b>${esc(x.peine)}</b></p>
+        <p class="parc">${esc(x.parcours)} <a class="src" href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></p>
+      </li>`).join("") + "</ol>";
+  } else {
+    html = `<div class="vierge"><b>Casier vierge</b>Aucune condamnation trouvée dans les sources publiques.</div>`;
+  }
+  if (c.autres && c.autres.length) {
+    html += `<details class="autres"><summary>Hors pénal (${c.autres.length}) : ne compte pas dans le podium</summary><ul>` +
+      c.autres.map(a => `<li><span class="t">${fdate(a.date)} · ${esc(a.type)}.</span> ${esc(a.texte)} <a href="${esc(a.source)}" target="_blank" rel="noopener">Source</a></li>`).join("") + "</ul></details>";
+  }
+  $("#ficheCorps").innerHTML = html;
+  const d = $("#fiche");
+  if (d.open) d.close();
+  d.showModal();
+  $("#ficheCorps").scrollTop = 0;
+  history.replaceState(null, "", "#c-" + id);
+}
+
+function podium() {
+  const defOnly = $("#defOnly").checked;
+  const tri = DATA.candidats.map(c => ({ c, n: nb(c, defOnly) })).filter(x => x.n > 0)
+    .sort((a, b) => b.n - a.n || a.c.nom.localeCompare(b.c.nom, "fr"));
+  const rangDe = x => tri.filter(y => y.n > x.n).length + 1;
+  const top = tri.slice(0, 3);
+  const ordre = [1, 0, 2].map(i => top[i]).filter(Boolean);
+  $("#podium").innerHTML = ordre.map(x => {
+    const rang = rangDe(x);
+    return `<button class="marche" type="button" data-id="${x.c.id}" data-rang="${Math.min(rang, 3)}" aria-label="${rang}e : ${esc(x.c.nom)}, ${pluriel(x.n, "condamnation")}">
+      <span class="emo" aria-hidden="true">${x.c.emoji}</span><span class="n">${esc(x.c.nom)}</span><span class="score">${pluriel(x.n, "condamnation")}</span>
+      <span class="bloc" aria-hidden="true">${rang}</span></button>`;
+  }).join("");
+  const max = tri.length ? tri[0].n : 1;
+  const zero = DATA.candidats.length - tri.length;
+  $("#classement").innerHTML = tri.map((x, i) => `<li><button type="button" data-id="${x.c.id}">
+      <span class="r">${rangDe(x)}</span><span class="e" aria-hidden="true">${x.c.emoji}</span><span class="nm">${esc(x.c.nom)}</span>
+      <span class="barre" aria-hidden="true"><i style="width:${(x.n / max) * 100}%"></i></span><span class="v">${x.n}</span></button></li>`).join("") +
+    `<li class="sous" style="margin-top:8px">Et ${zero} candidat${zero > 1 ? "s" : ""} sans condamnation ${defOnly ? "définitive " : ""}trouvée.</li>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  if (b) { ouvrir(b.dataset.id, b); return; }
+  if (e.target.closest("[data-fermer]")) $("#fiche").close();
+});
+$("#fiche").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("#fiche").addEventListener("close", () => {
+  history.replaceState(null, "", location.pathname);
+  if (dernierBouton) dernierBouton.focus();
+});
+$("#defOnly").addEventListener("change", podium);
+
+fetch("data.json").then(r => r.json()).then(d => {
+  const cle = c => c.nom.split(" ").slice(1).join(" ").replace(/^de /, "");
+  d.candidats.sort((a, b) => cle(a).localeCompare(cle(b), "fr"));
+  DATA = d;
+  d.candidats.forEach(c => PAR_ID[c.id] = c);
+  document.querySelectorAll(".maj").forEach(s => s.textContent = d.maj);
+  grille(); podium();
+  const m = location.hash.match(/^#c-(\w+)/);
+  if (m) ouvrir(m[1]);
+});
+</script>
+</body>
+</html>

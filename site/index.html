@@ -67,6 +67,10 @@ header { padding: 56px 0 28px; display: grid; gap: 12px; }
   background-image: radial-gradient(circle, color-mix(in srgb, var(--cloth) 55%, transparent) 7px, transparent 8px);
   background-size: 26px 26px;
 }
+.vichy.casier-deco {
+  background-image: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--cloth) 55%, transparent) 0 10deg, transparent 10deg 20deg);
+  background-size: auto;
+}
 .vichy b { font-family: var(--display); font-weight: 400; background: var(--stamp); color: #18211d; padding: 2px 12px; border: 2px solid #18211d; border-radius: 6px; letter-spacing: .1em; }
 .outil h2 { margin: 0; padding: 0 18px; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.05; }
 .outil p { margin: 0; padding: 0 18px; color: var(--muted); }
@@ -117,6 +121,12 @@ footer strong { color: var(--ink); }
       <h2>À qui appartient ta télé ?</h2>
       <p>Les 26 chaînes de la TNT et leurs propriétaires : fortune, positions publiques, sanctions et pressions sur les rédactions. Tout est sourcé.</p>
       <span class="go">Zapper →</span>
+    </a>
+    <a class="outil" href="/casier/">
+      <div class="vichy casier-deco" aria-hidden="true"><b>PAF !</b></div>
+      <h2>Le casier des candidats</h2>
+      <p>Un émoji par candidat à la présidentielle 2027. Tape dessus pour voir ses condamnations : date, tribunal, peine. Et un podium du plus condamné. Tout est sourcé.</p>
+      <span class="go">Taper →</span>
     </a>
     <div class="a-venir">
       <b>D'autres outils arrivent</b>

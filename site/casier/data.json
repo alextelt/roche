@@ -1,0 +1,361 @@
+{
+ "maj": "17 décembre 2026",
+ "candidats": [
+  {
+   "id": "lepen",
+   "nom": "Marine Le Pen",
+   "parti": "Rassemblement national",
+   "emoji": "🐈",
+   "pourquoi": "éleveuse de chats, elle en parle volontiers",
+   "condamnations": [
+    {
+     "date": "2026-07-07",
+     "juridiction": "Cour d'appel de Paris",
+     "motif": "Détournement de fonds publics (assistants parlementaires européens du FN)",
+     "peine": "3 ans de prison dont 2 avec sursis (1 an ferme sous bracelet), 100 000 € d'amende, 45 mois d'inéligibilité dont 30 avec sursis",
+     "statut": "cassation",
+     "parcours": "1re instance le 31 mars 2025 : 4 ans dont 2 ferme, 100 000 €, 5 ans d'inéligibilité avec exécution provisoire. Peine réduite en appel. Pourvoi en cassation en cours.",
+     "source": "https://www.lalibre.be/international/europe/2026/07/07/entre-sentence-critiques-et-rebondissements-recit-dune-journee-chahutee-pour-marine-le-pen-KJTPBJQ6LBFCZJVSMTS3OO3MVA/"
+    },
+    {
+     "date": "2025-12-16",
+     "juridiction": "Cour de cassation",
+     "motif": "Diffamation envers l'association La Cimade (propos de 2022 sur Mayotte)",
+     "peine": "500 € d'amende avec sursis",
+     "statut": "definitive",
+     "parcours": "Condamnée en 1re instance (13 oct. 2023), confirmé en appel (11 sept. 2024), pourvoi rejeté.",
+     "source": "https://www.leclubdesjuristes.com/en-bref/marine-le-pen-definitivement-condamnee-pour-diffamation-envers-la-cimade-13397/"
+    }
+   ],
+   "autres": []
+  },
+  {
+   "id": "zemmour",
+   "nom": "Éric Zemmour",
+   "parti": "Reconquête",
+   "emoji": "📚",
+   "pourquoi": "essayiste, auteur de nombreux livres",
+   "condamnations": [
+    {
+     "date": "2026-11-24",
+     "juridiction": "Cour de cassation",
+     "motif": "Contestation de crime contre l'humanité (propos sur Pétain et les Juifs français)",
+     "peine": "10 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "Relaxé en 1re instance et en appel, relaxe annulée en cassation, condamné par la cour d'appel de renvoi (2 avril 2025), pourvoi rejeté.",
+     "source": "https://www.i24news.tv/fr/actu/france/artc-affaire-petain-la-condamnation-definitive-d-eric-zemmour"
+    },
+    {
+     "date": "2026-01-27",
+     "juridiction": "Cour de cassation",
+     "motif": "Complicité de diffamation envers l'Ined (accusation de falsifier les chiffres de l'immigration)",
+     "peine": "1 500 € d'amende avec sursis",
+     "statut": "definitive",
+     "parcours": "1re instance le 29 janv. 2024, confirmé en appel le 11 déc. 2024, pourvoi rejeté.",
+     "source": "https://www.ined.fr/fr/presse/condamnation-definitive-monsieur-eric-zemmour-et-monsieur-jean-christophe-thiery-bercegol-du"
+    },
+    {
+     "date": "2025-12-02",
+     "juridiction": "Cour de cassation",
+     "motif": "Complicité d'injure publique et provocation à la haine (propos sur les mineurs isolés, 2020)",
+     "peine": "100 jours-amende à 100 € (10 000 €)",
+     "statut": "definitive",
+     "parcours": "1re instance le 17 janv. 2022, confirmé en appel le 12 sept. 2024, pourvoi rejeté.",
+     "source": "https://www.leclubdesjuristes.com/en-bref/la-cour-de-cassation-confirme-deux-condamnations-deric-zemmour-pour-complicite-dinjure-publique-provocation-a-la-haine-et-pour-diffamation-13229/"
+    },
+    {
+     "date": "2025-12-02",
+     "juridiction": "Cour de cassation",
+     "motif": "Diffamation envers l'avocat Patrick Klugman (affaire Jérémie Cohen)",
+     "peine": "1 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "Condamné par le tribunal correctionnel de Paris, confirmé en appel, pourvoi rejeté.",
+     "source": "https://www.leclubdesjuristes.com/en-bref/la-cour-de-cassation-confirme-deux-condamnations-deric-zemmour-pour-complicite-dinjure-publique-provocation-a-la-haine-et-pour-diffamation-13229/"
+    },
+    {
+     "date": "2025-09-16",
+     "juridiction": "Cour de cassation",
+     "motif": "Injure publique et provocation à la haine (discours à la « Convention de la droite », 2019)",
+     "peine": "15 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "10 000 € en 1re instance (25 sept. 2020), relaxé en appel (2021), relaxe annulée en cassation, 15 000 € en appel (22 févr. 2024), pourvoi rejeté.",
+     "source": "https://www.tunisienumerique.com/?p=1035263"
+    },
+    {
+     "date": "2025-03-26",
+     "juridiction": "Tribunal correctionnel de Paris",
+     "motif": "Injure raciale (propos sur l'affaire de Crépol, 2023)",
+     "peine": "60 jours-amende à 150 € (9 000 €)",
+     "statut": "appel",
+     "parcours": "Éric Zemmour a annoncé faire appel. Décision d'appel non trouvée à ce jour.",
+     "source": "https://www.europe1.fr/node/669724"
+    },
+    {
+     "date": "2024-03-28",
+     "juridiction": "Cour d'appel de Paris",
+     "motif": "Injure à caractère raciste envers Hapsatou Sy (son prénom qualifié d'« insulte à la France »)",
+     "peine": "4 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "1re instance le 12 janv. 2023, confirmé en appel, pourvoi rejeté par la Cour de cassation.",
+     "source": "https://www.dalloz-actualite.fr/flash/mademoiselle-c-est-votre-prenom-qui-est-une-insulte-france-rejet-du-pourvoi-d-eric-zemmour"
+    },
+    {
+     "date": "2024-02-07",
+     "juridiction": "Tribunal correctionnel de Paris",
+     "motif": "Complicité de diffamation envers la députée Danièle Obono (CNews, 2020)",
+     "peine": "1 000 € d'amende avec sursis",
+     "statut": "inconnu",
+     "parcours": "Jugement de 1re instance. Nous n'avons pas trouvé si un appel a été formé.",
+     "source": "https://fr.timesofisrael.com/eric-zemmour-condamne-pour-complicite-de-diffamation-a-lencontre-de-daniele-obono/"
+    },
+    {
+     "date": "2019-09-17",
+     "juridiction": "Cour de cassation",
+     "motif": "Provocation à la haine religieuse (propos sur les musulmans dans « C à vous », 2016)",
+     "peine": "3 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "Condamné en appel le 3 mai 2018, pourvoi rejeté.",
+     "source": "https://www.ozap.com/actu/eric-zemmour-definitivement-condamne-a-3-000-euros-d-amende-pour-provocation-a-la-haine-religieuse/583655"
+    },
+    {
+     "date": "2011-02-18",
+     "juridiction": "Tribunal correctionnel de Paris",
+     "motif": "Provocation à la discrimination raciale (propos télévisés de 2010)",
+     "peine": "1 000 € d'amende avec sursis",
+     "statut": "definitive",
+     "parcours": "Pas d'appel.",
+     "source": "https://www.purepeople.com/article/eric-zemmour-le-chroniqueur-condamne-ne-fera-pas-appel_a74301/1"
+    }
+   ],
+   "autres": []
+  },
+  {
+   "id": "melenchon",
+   "nom": "Jean-Luc Mélenchon",
+   "parti": "La France insoumise",
+   "emoji": "🎤",
+   "pourquoi": "tribun des grands meetings (et des hologrammes)",
+   "condamnations": [
+    {
+     "date": "2022-06-29",
+     "juridiction": "Cour d'appel de Paris",
+     "motif": "Diffamation envers l'ex-journaliste Paulo Paranagua (message de 2018)",
+     "peine": "Condamné (relaxé en 1re instance)",
+     "statut": "inconnu",
+     "parcours": "Relaxé en 1re instance, condamné en appel. Nous n'avons pas trouvé l'issue d'un éventuel pourvoi.",
+     "source": "https://www.europe1.fr/node/81988"
+    },
+    {
+     "date": "2022-01-11",
+     "juridiction": "Tribunal correctionnel de Paris",
+     "motif": "Injure publique et diffamation envers Radio France (journalistes traités d'« abrutis »)",
+     "peine": "500 € d'amende avec sursis, 3 000 € de dommages et intérêts",
+     "statut": "appel",
+     "parcours": "Appel annoncé. Décision d'appel non trouvée.",
+     "source": "https://www.ozap.com/actu/journalistes-traites-d-abrutis-et-de-menteurs-jean-luc-melenchon-condamne-pour-injure-publique-et-diffamation/612438"
+    },
+    {
+     "date": "2021-09-24",
+     "juridiction": "Tribunal correctionnel de Paris",
+     "motif": "Diffamation publique envers Paulo Paranagua (qualifié d'« assassin repenti », 2016)",
+     "peine": "Condamné (peine : voir source)",
+     "statut": "appel",
+     "parcours": "Appel annoncé. Décision d'appel non trouvée.",
+     "source": "https://www.dhnet.be/actu/monde/2021/09/24/jean-luc-melenchon-condamne-pour-diffamation-envers-un-ancien-journaliste-du-monde-BNX3AE4EABH2XOHW3SWAUN5EM4/"
+    },
+    {
+     "date": "2019-12-09",
+     "juridiction": "Tribunal correctionnel de Bobigny",
+     "motif": "Rébellion, provocation à la rébellion et intimidation (perquisition au siège de LFI, 2018)",
+     "peine": "3 mois de prison avec sursis, 8 000 € d'amende",
+     "statut": "definitive",
+     "parcours": "Il a annoncé ne pas faire appel.",
+     "source": "https://www.publicsenat.fr/article/politique/melenchon-condamne-a-trois-mois-avec-sursis-pour-la-perquisition-houleuse-a-lfi"
+    }
+   ],
+   "autres": []
+  },
+  {
+   "id": "branco",
+   "nom": "Juan Branco",
+   "parti": "",
+   "emoji": "⚖️",
+   "pourquoi": "avocat de profession",
+   "condamnations": [],
+   "autres": [
+    {
+     "date": "2025-10-16",
+     "type": "Disciplinaire",
+     "texte": "Suspendu 9 mois du barreau pour violation du secret de l'enquête, décision confirmée par la cour d'appel de Paris.",
+     "source": "https://www.seneweb.com/fr/news/39/france-mauvaise-nouvelle-pour-juan-branco_n_472171.html"
+    },
+    {
+     "date": "2025-06-23",
+     "type": "Civil",
+     "texte": "Tribunal judiciaire de Nanterre : condamné à indemniser Énora Malagré pour atteinte à son honneur (message promotionnel de 2023).",
+     "source": "https://www.letribunaldunet.fr/people/enora-malagre-juan-branco-condamnation-justice.html"
+    }
+   ]
+  },
+  {
+   "id": "riner",
+   "nom": "Teddy Riner",
+   "parti": "",
+   "emoji": "🥋",
+   "pourquoi": "quintuple champion olympique de judo",
+   "condamnations": [],
+   "autres": [
+    {
+     "date": "2026-10-15",
+     "type": "Fiscal (administratif)",
+     "texte": "La cour administrative d'appel de Versailles valide un redressement fiscal : usage personnel de voitures de luxe de sa société, avec majoration de 40 %.",
+     "source": "https://www.flashscore.fr/actualites/la-justice-conforte-le-fisc-dans-un-redressement-visant-teddy-riner/UXa8IVOc/"
+    }
+   ]
+  },
+  {
+   "id": "philippe",
+   "nom": "Édouard Philippe",
+   "parti": "Horizons",
+   "emoji": "⚓",
+   "pourquoi": "ancien maire du Havre",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "attal",
+   "nom": "Gabriel Attal",
+   "parti": "Renaissance",
+   "emoji": "🏫",
+   "pourquoi": "ancien ministre de l'Éducation",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "retailleau",
+   "nom": "Bruno Retailleau",
+   "parti": "Les Républicains",
+   "emoji": "🛡️",
+   "pourquoi": "ancien ministre de l'Intérieur",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "glucksmann",
+   "nom": "Raphaël Glucksmann",
+   "parti": "Place publique",
+   "emoji": "🌍",
+   "pourquoi": "député européen",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "lisnard",
+   "nom": "David Lisnard",
+   "parti": "Nouvelle Énergie",
+   "emoji": "🎬",
+   "pourquoi": "maire de Cannes, ville du festival",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "roussel",
+   "nom": "Fabien Roussel",
+   "parti": "PCF",
+   "emoji": "🧀",
+   "pourquoi": "son éloge du « bon fromage » de 2022",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "arthaud",
+   "nom": "Nathalie Arthaud",
+   "parti": "Lutte ouvrière",
+   "emoji": "📈",
+   "pourquoi": "professeure d'économie",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "bertrand",
+   "nom": "Xavier Bertrand",
+   "parti": "Divers droite",
+   "emoji": "🏭",
+   "pourquoi": "président de la région Hauts-de-France",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "villepin",
+   "nom": "Dominique de Villepin",
+   "parti": "La France humaniste",
+   "emoji": "🕊️",
+   "pourquoi": "son discours de 2003 contre la guerre en Irak",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "dupontaignan",
+   "nom": "Nicolas Dupont-Aignan",
+   "parti": "Debout la France",
+   "emoji": "🛣️",
+   "pourquoi": "sa croisade contre les péages",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "asselineau",
+   "nom": "François Asselineau",
+   "parti": "UPR",
+   "emoji": "🚪",
+   "pourquoi": "partisan de la sortie de l'UE",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "polony",
+   "nom": "Natacha Polony",
+   "parti": "",
+   "emoji": "📰",
+   "pourquoi": "journaliste",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "philippot",
+   "nom": "Florian Philippot",
+   "parti": "Les Patriotes",
+   "emoji": "📢",
+   "pourquoi": "habitué des manifestations",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "lassalle",
+   "nom": "Jean Lassalle",
+   "parti": "Résistons !",
+   "emoji": "🐑",
+   "pourquoi": "fils de bergers, il a traversé la France à pied",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "cazeneuve",
+   "nom": "Bernard Cazeneuve",
+   "parti": "La Convention",
+   "emoji": "🏛️",
+   "pourquoi": "ancien Premier ministre",
+   "condamnations": [],
+   "autres": []
+  },
+  {
+   "id": "batho",
+   "nom": "Delphine Batho",
+   "parti": "Génération écologie",
+   "emoji": "🌱",
+   "pourquoi": "ancienne ministre de l'Écologie",
+   "condamnations": [],
+   "autres": []
+  }
+ ]
+}
