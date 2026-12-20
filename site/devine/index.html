@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devine ton candidat · roche.pw</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Réponds oui ou non à des phrases qui s'adaptent à tes réponses : l'outil devine de quel candidat à la présidentielle 2027 tes idées sont le plus proches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : un Akinator politique. Une carte, une phrase, trois boutons. La question suivante est choisie pour départager
+   les candidats encore en tête. Palette de roche.pw, aucune couleur de parti. */
+:root {
+  --paper: #f2f5f3; --card: #ffffff; --ink: #18211d; --muted: #55625c;
+  --cloth: #2e6b57; --cloth-soft: #dbe9e2; --stamp: #f4b81c; --line: #c9d6cf;
+  --oppose: #9b3b2f; --vide: #c9d6cf;
+  --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #111815; --card: #19221e; --ink: #e5ece8; --muted: #9fb0a8;
+    --cloth: #6fbf9f; --cloth-soft: #22342c; --line: #2d3c35; --oppose: #e08a7c; --vide: #3a4a43; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+a { color: var(--cloth); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; }
+.retour { display: inline-block; margin-top: 22px; font-weight: 700; font-size: .92rem; }
+header { padding: 16px 0 18px; display: grid; gap: 10px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: .95; margin: 0; }
+h1 span { color: var(--cloth); }
+.lede { margin: 0; color: var(--muted); }
+
+.carte { background: var(--card); border: 3px solid var(--ink); border-radius: 14px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 6px 0 var(--ink); display: grid; gap: 18px; }
+.carte[hidden] { display: none; }
+.num { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.phrase { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 5.5vw, 2.1rem); line-height: 1.12; margin: 0; text-wrap: balance; min-height: 3.4em; }
+.rep { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rep button { font: 700 1.15rem var(--body); min-height: 58px; border-radius: 10px; border: 3px solid var(--ink); cursor: pointer; color: var(--ink); background: var(--card); box-shadow: 0 3px 0 var(--ink); }
+.rep button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.rep .oui { background: var(--stamp); color: #18211d; }
+.rep .nsp { grid-column: 1 / -1; min-height: 44px; font-weight: 400; font-size: 1rem; border-style: dashed; box-shadow: none; color: var(--muted); }
+.jauge { display: flex; gap: 3px; }
+.jauge i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.jauge i.ok { background: var(--cloth); }
+.sous { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
+.lien { background: none; border: 0; padding: 0; font: inherit; color: var(--cloth); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.lien:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+
+#resultat[hidden] { display: none; }
+.verdict { background: var(--ink); color: var(--paper); border-radius: 12px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 8px; }
+.verdict small { letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; opacity: .8; }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1; color: var(--stamp); }
+.verdict p { margin: 0; }
+.legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin: 18px 0 8px; }
+.legende span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legende .a::before { background: var(--cloth); } .legende .o::before { background: var(--oppose); } .legende .v::before { background: var(--vide); }
+.classement { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.classement li { display: grid; grid-template-columns: 1fr 4.5rem; gap: 4px 10px; align-items: center; }
+.nom { font-weight: 700; font-size: .95rem; }
+.nom small { font-weight: 400; color: var(--muted); }
+.pile { grid-column: 1 / -1; display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--vide); }
+.pile i { display: block; height: 100%; }
+.pile .a { background: var(--cloth); } .pile .o { background: var(--oppose); }
+.pct { font-variant-numeric: tabular-nums; text-align: right; font-size: .85rem; color: var(--muted); }
+h2.t { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 30px 0 10px; }
+.detail { display: grid; gap: 10px; }
+.ligne { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.ligne b { display: block; }
+.ligne .moi { color: var(--cloth); font-weight: 700; }
+.ligne .qui { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+.ligne .qui em { font-style: normal; color: var(--ink); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.btn { font: 700 1rem var(--body); padding: 10px 16px; border-radius: 8px; border: 2px solid var(--ink); background: var(--stamp); color: #18211d; cursor: pointer; text-decoration: none; }
+.btn.sec { background: var(--card); color: var(--ink); }
+footer { color: var(--muted); font-size: .88rem; margin-top: 34px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="/">← roche.pw, la boîte à outils</a>
+  <header>
+    <h1>Devine<br><span>ton candidat</span></h1>
+    <p class="lede">Oui ou non : chaque réponse oriente la phrase suivante. Au bout d'une dizaine de questions, l'outil devine de quel candidat à la présidentielle 2027 tes idées sont le plus proches. Rien n'est enregistré.</p>
+  </header>
+
+  <section class="carte" id="jeu" aria-live="polite">
+    <div class="num"><span id="num">Question 1</span><span id="restant"></span></div>
+    <p class="phrase" id="phrase"></p>
+    <div class="rep">
+      <button class="oui" type="button" data-r="1">👍 Oui</button>
+      <button type="button" data-r="-1">👎 Non</button>
+      <button class="nsp" type="button" data-r="0">Je ne sais pas</button>
+    </div>
+    <div class="jauge" id="jauge" aria-hidden="true"></div>
+    <div class="sous">
+      <button class="lien" id="retour" type="button" disabled>← Question précédente</button>
+      <button class="lien" id="stop" type="button" disabled>Voir le résultat maintenant</button>
+    </div>
+  </section>
+
+  <section id="resultat" hidden aria-live="polite"></section>
+
+  <footer>
+    <p>Les positions viennent des mêmes données que <a href="/programme/">Construis ton programme</a> : programmes publiés, <a href="https://www.ifrap.org/comparateurs/presidentielles-2027">comparateur iFRAP des programmes 2027</a> (think tank libéral, utilisé comme index des annonces, pas comme avis) et presse. Positions mises à jour le 16 décembre 2026.</p>
+    <p>Tous les candidats n'ont pas encore publié de programme complet : un candidat qui n'a rien dit sur un sujet ne gagne ni ne perd de points. C'est un jeu d'orientation, pas une consigne de vote.</p>
+  </footer>
+</div>
+
+<script src="/programme/donnees.js"></script>
+<script>
+// Chaque option de donnees.js devient une phrase oui / non.
+// neg: true = la phrase dit l'inverse de l'option (« oui » = contre l'option), pour alterner le sens des phrases.
+const PHRASES = {
+  "Rétablir l'ISF ou créer une taxe sur les très grandes fortunes (taxe Zucman)": { s: "Il faut rétablir l'ISF ou taxer les très grandes fortunes." },
+  "Taxer la fortune financière au lieu de l'immobilier": { s: "Il faut taxer la fortune placée en bourse plutôt que l'immobilier." },
+  "Pas de nouvel impôt sur le patrimoine": { s: "Les plus riches ne paient pas assez d'impôts.", neg: true },
+  "Taxer davantage les très gros héritages": { s: "Il faut taxer davantage les très gros héritages." },
+  "Alléger les droits de succession ou garder les exonérations actuelles": { s: "Les droits de succession sont trop élevés en France." },
+  "Baisser fortement les impôts de production": { s: "Il faut baisser fortement les impôts payés par les entreprises qui produisent." },
+  "Taxer davantage les grandes entreprises et les dividendes": { s: "Il faut taxer davantage les grandes entreprises et les dividendes." },
+  "Inscrire une règle d'or budgétaire dans la Constitution": { s: "La Constitution devrait interdire à l'État de voter un budget en déficit." },
+  "Assouplir les règles : ne plus compter certains investissements, revoir la limite des 3 %": { s: "La limite européenne de 3 % de déficit est trop stricte." },
+  "Réduire le nombre de postes dans la fonction publique": { s: "Il y a trop de fonctionnaires en France." },
+  "Recruter et augmenter les salaires des agents publics": { s: "Il faut recruter plus d'agents publics et mieux les payer." },
+  "Augmenter fortement le SMIC par la loi (autour de 1 600 € net ou plus)": { s: "Le SMIC à 1 400 € net, c'est suffisant pour vivre.", neg: true },
+  "Augmenter le salaire net en baissant les cotisations ou les impôts sur le travail": { s: "Pour augmenter les salaires, il faut baisser les cotisations plutôt qu'augmenter le SMIC." },
+  "Revenir réellement aux 35 h, 32 h pour les métiers pénibles": { s: "Il faut passer à 32 h par semaine dans les métiers pénibles." },
+  "Assouplir : heures sup défiscalisées, travailler plus pour gagner plus": { s: "Il faut défiscaliser les heures sup : travailler plus pour gagner plus." },
+  "Supprimer les 35 heures": { s: "Il faut supprimer les 35 heures." },
+  "Revenir à 60 ans": { s: "Il faut revenir à la retraite à 60 ans." },
+  "Revenir à 62 ans": { s: "Il faut revenir à la retraite à 62 ans." },
+  "Partir plus tard : 63 à 65 ans": { s: "Il faudra partir à la retraite plus tard, entre 63 et 65 ans." },
+  "Supprimer l'âge légal, chacun choisit avec décote ou surcote": { s: "Chacun devrait choisir son âge de départ à la retraite, avec une pension plus ou moins forte." },
+  "Rembourser à 100 % par la Sécurité sociale": { s: "La Sécurité sociale devrait rembourser tous les soins à 100 %." },
+  "Faire des économies sur les arrêts maladie (contrôles, jour de carence)": { s: "Il faut faire des économies sur les arrêts maladie." },
+  "Le supprimer": { s: "Il faut supprimer le droit du sol." },
+  "Le restreindre seulement à Mayotte": { s: "Le droit du sol ne doit être limité qu'à Mayotte, pas ailleurs." },
+  "Le maintenir": { s: "Un enfant né en France de parents étrangers doit pouvoir devenir français." },
+  "Réserver certaines aides aux Français (priorité nationale)": { s: "Certaines aides sociales devraient être réservées aux Français." },
+  "Les conditionner à plusieurs années de séjour régulier": { s: "Les étrangers devraient attendre plusieurs années avant de toucher certaines aides." },
+  "Garder l'accès actuel, y compris l'aide médicale d'État": { s: "Il faut supprimer l'aide médicale d'État pour les étrangers sans papiers.", neg: true },
+  "Des quotas fixés chaque année ou par secteur": { s: "Il faut des quotas d'immigration de travail fixés chaque année." },
+  "Taxer les entreprises qui embauchent des travailleurs extra-européens": { s: "Une entreprise qui embauche un travailleur hors d'Europe devrait payer une taxe." },
+  "Arrêter l'immigration et organiser des retours (« remigration »)": { s: "Il faut arrêter l'immigration et organiser des retours massifs d'immigrés." },
+  "Ouvrir des voies légales de travail et des titres de séjour plus longs": { s: "Il faut ouvrir plus de voies légales pour venir travailler en France." },
+  "Présomption de légitime défense pour les policiers et gendarmes": { s: "Quand un policier tire, on devrait présumer qu'il était en légitime défense." },
+  "Interdire les LBD et démanteler certaines unités (BAC, BRAV-M)": { s: "Il faut interdire les LBD et dissoudre la BAC et la BRAV-M." },
+  "Peines planchers et plus de places de prison": { s: "Il faut des peines minimales obligatoires et plus de places de prison." },
+  "Moins de prison, plus de peines alternatives et de justice restaurative": { s: "La prison ne marche pas : il faut plus de peines alternatives." },
+  "L'autoriser pour la sécurité": { s: "La reconnaissance faciale devrait être autorisée dans la rue pour la sécurité." },
+  "L'interdire dans l'espace public": { s: "La reconnaissance faciale est une menace pour nos libertés.", },
+  "Légaliser et encadrer le cannabis": { s: "Il faut légaliser le cannabis." },
+  "Un état d'urgence contre les trafics": { s: "Il faut décréter un état d'urgence contre les trafics de drogue." },
+  "Une convention citoyenne pour en décider": { s: "Des citoyens tirés au sort devraient décider de la politique sur les drogues." },
+  "En sortir progressivement": { s: "Il faut sortir du nucléaire." },
+  "Le relancer avec de nouveaux réacteurs": { s: "Il faut construire de nouveaux réacteurs nucléaires." },
+  "Le garder, avec un plan massif pour les renouvelables": { s: "Il faut garder le nucléaire, mais miser surtout sur les renouvelables." },
+  "Accélérer les énergies renouvelables": { s: "Il faut accélérer l'installation d'éoliennes et de panneaux solaires." },
+  "Arrêter les subventions ou les nouveaux projets éoliens": { s: "Il faut arrêter les nouveaux projets d'éoliennes." },
+  "Baisser les taxes sur l'énergie (TVA à 5,5 %, taxe sur l'électricité)": { s: "Il faut baisser les taxes sur l'électricité et le gaz." },
+  "Créer un pôle public de l'énergie": { s: "L'énergie devrait être produite et vendue par un service public." },
+  "Garantir des prix minimum ou rémunérateurs aux agriculteurs": { s: "L'État doit garantir des prix minimum aux agriculteurs." },
+  "Alléger les normes environnementales sur l'agriculture": { s: "Les normes écologiques étouffent les agriculteurs." },
+  "Imposer 30 % de logements sociaux": { s: "Chaque commune devrait avoir 30 % de logements sociaux." },
+  "Supprimer les quotas de logements sociaux (loi SRU)": { s: "Les communes devraient être libres de ne pas construire de logements sociaux." },
+  "Encadrer ou bloquer les loyers": { s: "Il faut encadrer ou bloquer les loyers." },
+  "Construire beaucoup plus en simplifiant les règles": { s: "Pour se loger, il faut surtout simplifier les règles et laisser construire." },
+  "Construire massivement des logements publics": { s: "L'État doit construire lui-même massivement des logements." },
+  "Une nouvelle Constitution (VIe République, assemblée constituante)": { s: "Il faut changer de Constitution et passer à une VIe République." },
+  "Réformer la Ve : proportionnelle, censure constructive": { s: "Il faut élire les députés à la proportionnelle." },
+  "Plus de référendums": { s: "Il faut organiser plus de référendums." },
+  "Inscrire la priorité nationale dans la Constitution": { s: "La préférence pour les Français devrait être inscrite dans la Constitution." },
+  "Moins de lois, encadrer le droit d'amendement": { s: "Il y a trop de lois : le Parlement devrait en voter moins." },
+  "Réduire ou conditionner la contribution française au budget européen": { s: "La France donne trop d'argent à l'Union européenne." },
+  "Plus d'Europe : emprunt commun, défense européenne": { s: "Les pays européens devraient emprunter ensemble pour investir." },
+  "Ne jamais imposer en France plus que ce qu'exige l'UE": { s: "La France ne devrait jamais ajouter de règles en plus de celles de l'Europe." },
+  "Prendre ses distances avec l'OTAN": { s: "La France devrait prendre ses distances avec l'OTAN." },
+  "Construire une défense européenne": { s: "Il faut une armée commune européenne." },
+  "Acheter européen pour l'armement": { s: "L'armée française devrait acheter ses armes en Europe plutôt qu'aux États-Unis." },
+  "Renforcer l'armée nationale : réserve, drones, munitions": { s: "Il faut renforcer fortement l'armée française." }
+};
+
+const PREMIERE = "Augmenter fortement le SMIC par la loi (autour de 1 600 € net ou plus)";
+const MIN_Q = 8, MAX_Q = 16;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const C = Object.fromEntries(CANDIDATS.map(c => [c.id, c]));
+
+// Toutes les questions : une par option qui a des défenseurs, ou qui s'oppose à des options défendues.
+const QUESTIONS = [];
+CATEGORIES.forEach(cat => cat.sujets.forEach((s, k) => {
+  const topic = cat.id + "-" + k;
+  s.options.forEach((o, i) => {
+    const autres = s.options.filter((_, j) => j !== i).flatMap(x => x.c);
+    if (!o.c.length && !autres.length) return;
+    const p = PHRASES[o.t] || { s: "Je suis pour : « " + o.t + " »." };
+    QUESTIONS.push({ id: topic + "-" + i, topic, sujet: s.q, opt: o.t, pour: o.c, autres: [...new Set(autres)].filter(id => !o.c.includes(id)), s: p.s, neg: !!p.neg });
+  });
+}));
+const QI = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+let reponses = []; // { id, r } r: 1 oui, -1 non, 0 nsp
+let courante = null;
+
+// Avis sur l'option : +1 d'accord avec l'option, -1 contre, 0 pas d'avis
+const avis = x => QI[x.id].neg ? -x.r : x.r;
+
+function scores() {
+  const sc = Object.fromEntries(CANDIDATS.map(c => [c.id, 0]));
+  reponses.forEach(x => {
+    const q = QI[x.id], a = avis(x);
+    if (a === 1) { q.pour.forEach(id => sc[id] += 1); q.autres.forEach(id => sc[id] -= 0.5); }
+    if (a === -1) { q.pour.forEach(id => sc[id] -= 1); }
+  });
+  return sc;
+}
+function probas() {
+  const sc = scores(), w = CANDIDATS.map(c => Math.exp(1.3 * sc[c.id])), t = w.reduce((a, b) => a + b, 0);
+  return Object.fromEntries(CANDIDATS.map((c, i) => [c.id, w[i] / t]));
+}
+function suivante() {
+  const deja = new Set(reponses.map(x => x.id));
+  const sujetsTranches = new Set(reponses.filter(x => avis(x) === 1).map(x => QI[x.id].topic));
+  const p = probas();
+  const cands = QUESTIONS.filter(q => !deja.has(q.id) && !sujetsTranches.has(q.topic)).map(q => {
+    const ps = q.pour.reduce((a, id) => a + p[id], 0), po = q.autres.reduce((a, id) => a + p[id], 0);
+    const vu = reponses.some(x => QI[x.id].topic === q.topic) ? 0.6 : 1;
+    return { q, v: (ps * (1 - ps) + 0.3 * po * (1 - po)) * vu };
+  }).sort((a, b) => b.v - a.v);
+  if (!cands.length) return null;
+  const top = cands.filter(c => c.v >= cands[0].v * 0.9);
+  return top[Math.floor(Math.random() * top.length)].q;
+}
+function fini() {
+  const n = reponses.filter(x => x.r !== 0).length;
+  if (n >= MAX_Q || reponses.length >= 24) return true;
+  if (n < MIN_Q) return false;
+  const v = Object.values(probas()).sort((a, b) => b - a);
+  return v[0] >= 0.5 && v[0] >= 2 * v[1];
+}
+
+function afficher() {
+  if (!reponses.length && !courante) courante = QUESTIONS.find(q => q.opt === PREMIERE) || suivante();
+  if (!courante || fini()) return resultat();
+  const n = reponses.length + 1, ex = reponses.filter(x => x.r !== 0).length;
+  document.getElementById("num").textContent = "Question " + n;
+  document.getElementById("restant").textContent = ex < MIN_Q ? "encore " + (MIN_Q - ex) + " au moins" : "je commence à voir…";
+  document.getElementById("phrase").textContent = courante.s;
+  document.getElementById("jauge").innerHTML = Array.from({ length: MIN_Q }, (_, i) => '<i class="' + (i < ex ? "ok" : "") + '"></i>').join("");
+  document.getElementById("retour").disabled = !reponses.length;
+  document.getElementById("stop").disabled = ex < 3;
+}
+
+document.querySelectorAll(".rep button").forEach(b => b.addEventListener("click", () => {
+  reponses.push({ id: courante.id, r: Number(b.dataset.r) });
+  courante = suivante();
+  afficher();
+}));
+document.getElementById("retour").addEventListener("click", () => {
+  const x = reponses.pop(); courante = QI[x.id]; afficher();
+});
+document.getElementById("stop").addEventListener("click", resultat);
+
+function resultat() {
+  const p = probas(), sc = scores();
+  const lignes = CANDIDATS.map(c => {
+    let a = 0, o = 0, total = 0;
+    reponses.filter(x => x.r !== 0).forEach(x => {
+      const q = QI[x.id], v = avis(x); total++;
+      if (q.pour.includes(c.id)) { if (v === 1) a++; else o++; }
+      else if (q.autres.includes(c.id) && v === 1) o++;
+    });
+    return { c, a, o, total, p: p[c.id], sc: sc[c.id] };
+  }).sort((x, y) => y.sc - x.sc || y.a - x.a);
+  const top = lignes[0], exaequo = lignes.filter(l => l.sc === top.sc);
+  const R = document.getElementById("resultat");
+  document.getElementById("jeu").hidden = true;
+  const nom = exaequo.length > 1 ? exaequo.map(l => esc(l.c.nom)).join(" ou ") : esc(top.c.nom);
+  R.innerHTML =
+    '<div class="verdict"><small>Je pense que tu penses comme…</small><strong>' + nom + '</strong>' +
+    '<p>' + (exaequo.length > 1 ? "Ex æquo : tes réponses ne suffisent pas à les départager." : esc(top.c.parti) + " · d'accord sur " + top.a + " de tes réponses, en désaccord sur " + top.o + ".") + '</p></div>' +
+    '<div class="legende"><span class="a">D\'accord avec toi</span><span class="o">En désaccord</span><span class="v">N\'en a pas parlé</span></div>' +
+    '<ol class="classement">' + lignes.map(l => {
+      const t = Math.max(l.total, 1);
+      return '<li><span class="nom">' + esc(l.c.nom) + ' <small>· ' + esc(l.c.parti) + '</small></span><span class="pct">' + l.a + ' / ' + l.o + '</span>' +
+        '<span class="pile" aria-hidden="true"><i class="a" style="width:' + (100 * l.a / t) + '%"></i><i class="o" style="width:' + (100 * l.o / t) + '%"></i></span></li>';
+    }).join("") + '</ol>' +
+    '<h2 class="t">Tes réponses, et qui les défend</h2><div class="detail">' +
+    reponses.map(x => {
+      const q = QI[x.id], v = avis(x);
+      const moi = x.r === 1 ? "Oui" : x.r === -1 ? "Non" : "Je ne sais pas";
+      const qui = q.pour.length ? q.pour.map(id => esc(C[id].nom)).join(", ") : "aucun candidat";
+      return '<div class="ligne"><b>' + esc(q.s) + '</b><span class="moi">' + moi + '</span>' +
+        '<div class="qui">' + esc(q.sujet) + ' : « ' + esc(q.opt) + ' » est défendu par <em>' + qui + '</em>.' +
+        (q.neg ? ' (La phrase dit l\'inverse : répondre « non », c\'est être pour.)' : '') + '</div></div>';
+    }).join("") + '</div>' +
+    '<div class="actions"><button class="btn" id="rejouer" type="button">Rejouer</button>' +
+    (suivante() ? '<button class="btn sec" id="encore" type="button">Encore des questions</button>' : '') +
+    '<a class="btn sec" href="/programme/">Construire mon programme en détail</a></div>';
+  R.hidden = false;
+  R.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("rejouer").onclick = () => { reponses = []; courante = null; R.hidden = true; document.getElementById("jeu").hidden = false; afficher(); };
+  const e = document.getElementById("encore");
+  if (e) e.onclick = () => { courante = suivante(); R.hidden = true; document.getElementById("jeu").hidden = false; afficherSansFin(); };
+}
+// Après « Encore des questions », on continue jusqu'à épuisement ou nouveau clic sur « Voir le résultat ».
+function afficherSansFin() {
+  if (!courante) return resultat();
+  const n = reponses.length + 1;
+  document.getElementById("num").textContent = "Question " + n;
+  document.getElementById("restant").textContent = "questions bonus";
+  document.getElementById("phrase").textContent = courante.s;
+  document.getElementById("stop").disabled = false;
+  document.getElementById("retour").disabled = false;
+}
+let bonus = false;
+const afficherBase = afficher;
+afficher = function () { if (bonus) return afficherSansFin(); afficherBase(); };
+document.getElementById("resultat").addEventListener("click", e => { if (e.target.id === "encore") bonus = true; if (e.target.id === "rejouer") bonus = false; }, true);
+
+afficher();
+</script>
+</body>
+</html>
